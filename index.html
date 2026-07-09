@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Македонски Алерт — Детален владин проектен план</title>
+<meta name="description" content="Детален проектен план за Македонски Алерт: национална платформа за итни тревоги, исчезнати деца и лица, институционална координација и јавен одзив.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!-- Montserrat supports Cyrillic/Macedonian characters and is used globally across headings, body text and UI. -->
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root{
+  --blue:#1A5CFF;
+  --blue-d:#0D3FCC;
+  --blue-soft:#EAF1FF;
+  --ink:#0C1424;
+  --ink-2:#111C30;
+  --slate:#3D5470;
+  --muted:#7E95B0;
+  --line:#E0EAF6;
+  --bg:#F6F9FF;
+  --white:#FFFFFF;
+  --red:#E5251A;
+  --red-soft:#FFF0EE;
+  --green:#0EA86A;
+  --green-soft:#EAF8F2;
+  --orange:#F97316;
+  --yellow:#EAB308;
+  --shadow:0 22px 70px rgba(12,20,36,.08);
+  --radius-xl:28px;
+  --radius-lg:20px;
+  --radius-md:14px;
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:var(--white);
+  color:var(--ink);
+  line-height:1.62;
+  overflow-x:hidden;
+}
+a{color:inherit;}
+button, input, textarea, select{font-family:inherit;}
+::selection{background:rgba(26,92,255,.18);}
+
+/* TOP PROGRESS */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:500;}
+.scroll-progress-bar{height:100%;background:linear-gradient(90deg,var(--red),var(--blue));width:0%;transition:width .1s;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:450;
+  min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:0 5vw;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(224,234,246,.86);transition:box-shadow .25s, background .25s;
+}
+nav.scrolled{box-shadow:0 12px 42px rgba(12,20,36,.08);background:rgba(255,255,255,.98);}
+.nav-id{display:flex;align-items:center;gap:12px;font-family:'Montserrat',sans-serif;font-weight:800;letter-spacing:-.02em;font-size:16px;white-space:nowrap;}
+.nav-mark{width:34px;height:34px;border-radius:11px;background:var(--ink);display:grid;place-items:center;color:#fff;position:relative;overflow:hidden;}
+.nav-mark::after{content:'';position:absolute;width:10px;height:10px;border-radius:50%;background:var(--red);top:7px;right:7px;box-shadow:0 0 0 0 rgba(229,37,26,.45);animation:ping 2s infinite;}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(229,37,26,.45)}100%{box-shadow:0 0 0 16px transparent}}
+.nav-mark span{position:relative;z-index:1;font-size:12px;}
+.nav-chapters{display:flex;gap:24px;list-style:none;align-items:center;}
+.nav-chapters a{text-decoration:none;color:var(--muted);font-size:13px;font-weight:500;transition:.2s;}
+.nav-chapters a:hover{color:var(--blue);}
+.nav-actions{display:flex;align-items:center;gap:10px;}
+.nav-lang,.outline-btn,.primary-btn,.ghost-btn{
+  border:1px solid var(--line);border-radius:999px;padding:9px 15px;background:#fff;color:var(--slate);font-size:13px;font-weight:700;cursor:pointer;transition:.2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+}
+.nav-lang:hover,.outline-btn:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-1px);}
+.primary-btn{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 12px 30px rgba(26,92,255,.24);}
+.primary-btn:hover{background:var(--blue-d);border-color:var(--blue-d);transform:translateY(-1px);}
+.ghost-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.86);}
+.ghost-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24);}
+.mobile-menu-btn{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:20px;cursor:pointer;}
+
+/* GENERAL SECTION */
+.chapter{min-height:100vh;padding:116px 5vw 90px;position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden;}
+.chapter.compact{min-height:auto;padding-top:110px;padding-bottom:110px;}
+.chapter.dark{background:var(--ink);color:#fff;}
+.chapter.soft{background:var(--bg);}
+.chapter.white{background:#fff;}
+.chapter.red-soft{background:linear-gradient(180deg,#fff,var(--red-soft));}
+.chapter.blue-soft{background:linear-gradient(180deg,#fff,var(--blue-soft));}
+.chapter::before{pointer-events:none;}
+.max{max-width:1180px;margin:0 auto;width:100%;}
+.wide{max-width:1360px;margin:0 auto;width:100%;}
+.chapter-label{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:30px;}
+.chapter-label .num{font-family:'Montserrat',sans-serif;color:var(--blue);}
+.chapter-label .bar{width:34px;height:1px;background:var(--line);}
+.dark .chapter-label{color:rgba(255,255,255,.38);}
+.dark .chapter-label .bar{background:rgba(255,255,255,.18);}
+.kicker{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(26,92,255,.22);background:rgba(26,92,255,.08);color:var(--blue);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px;}
+h1,h2,h3,h4{font-family:'Montserrat',sans-serif;color:var(--ink);letter-spacing:-.03em;}
+.dark h1,.dark h2,.dark h3,.dark h4{color:#fff;}
+h1{font-size:clamp(48px,7.6vw,104px);line-height:.98;font-weight:800;}
+h2{font-size:clamp(36px,5vw,68px);line-height:1.03;font-weight:800;}
+h3{font-size:clamp(22px,2.4vw,32px);line-height:1.15;font-weight:800;}
+h4{font-size:17px;line-height:1.25;font-weight:800;}
+.lead{font-size:clamp(18px,2vw,23px);font-weight:300;color:var(--slate);line-height:1.68;max-width:780px;margin-top:24px;}
+.dark .lead{color:rgba(255,255,255,.62);}
+.body-text{font-size:16px;color:var(--slate);font-weight:300;line-height:1.78;}
+.dark .body-text{color:rgba(255,255,255,.62);}
+.section-head{display:flex;justify-content:space-between;gap:48px;align-items:flex-end;margin-bottom:46px;}
+.section-head .lead{margin-top:0;max-width:560px;}
+.accent{color:var(--blue)!important;}
+.red{color:var(--red)!important;}
+.muted{color:var(--muted);}
+.small-note{font-size:13px;color:var(--muted);line-height:1.6;}
+.dark .small-note{color:rgba(255,255,255,.46);}
+
+/* HERO */
+#cover{background:var(--ink);min-height:100vh;padding:0;display:grid;grid-template-columns:1.02fr .98fr;align-items:stretch;overflow:hidden;}
+.hero-left{padding:126px 5vw 70px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;}
+.hero-left::before{content:'';position:absolute;inset:-20%;background:radial-gradient(circle at 20% 30%,rgba(26,92,255,.26),transparent 34%),radial-gradient(circle at 0% 78%,rgba(229,37,26,.18),transparent 28%);z-index:-1;}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;width:max-content;background:rgba(26,92,255,.16);border:1px solid rgba(26,92,255,.32);color:#AFC7FF;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:8px 16px;margin-bottom:38px;}
+.hero-tag .pulse{width:7px;height:7px;border-radius:50%;background:var(--red);animation:breathe 2.2s ease-in-out infinite;}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.5}}
+#cover h1{color:#fff;max-width:860px;}
+#cover h1 span{display:block;color:var(--blue);}
+.hero-copy{font-size:clamp(18px,2vw,23px);font-weight:300;color:rgba(255,255,255,.64);max-width:720px;line-height:1.72;margin-top:30px;}
+.hero-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;}
+.meta-pill{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:rgba(255,255,255,.72);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:46px;}
+.hero-right{position:relative;display:flex;align-items:center;justify-content:center;min-height:100vh;overflow:hidden;border-left:1px solid rgba(255,255,255,.06);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(26,92,255,.075) 1px, transparent 1px),linear-gradient(90deg,rgba(26,92,255,.075) 1px, transparent 1px);background-size:52px 52px;}
+.hero-ring{position:absolute;width:740px;height:740px;border:1px solid rgba(26,92,255,.18);border-radius:50%;}
+.hero-ring.r2{width:520px;height:520px;border-color:rgba(255,255,255,.07);}
+.hero-alert-mock{width:min(86%,420px);position:relative;z-index:2;animation:floatY 6s ease-in-out infinite;}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.mock-screen{background:#111C30;border-radius:28px;padding:26px;border:1px solid rgba(255,255,255,.10);box-shadow:0 46px 110px rgba(0,0,0,.55);}
+.mock-header{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:18px;}
+.mock-logo{width:40px;height:40px;border-radius:14px;background:var(--blue);display:grid;place-items:center;font-size:18px;}
+.mock-app-name{font-family:'Montserrat',sans-serif;font-weight:800;color:#fff;font-size:14px;}
+.mock-sub{font-size:11px;color:rgba(255,255,255,.36);margin-top:2px;}
+.mock-status{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--green);}
+.mock-status .dot{width:7px;height:7px;border-radius:50%;background:var(--green);}
+.mock-alert-card{background:rgba(229,37,26,.12);border:1px solid rgba(229,37,26,.32);border-radius:18px;padding:20px;margin-bottom:14px;}
+.mock-badge{display:inline-flex;background:var(--red);color:#fff;font-size:10px;font-weight:900;letter-spacing:.08em;padding:4px 11px;border-radius:999px;margin-bottom:14px;}
+.mock-alert-name{font-family:'Montserrat',sans-serif;font-weight:800;color:#fff;font-size:21px;margin-bottom:4px;}
+.mock-alert-detail{font-size:13px;color:rgba(255,255,255,.58);line-height:1.45;}
+.mock-alert-btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--blue);color:#fff;font-size:13px;font-weight:800;text-align:center;padding:12px;border-radius:12px;margin-top:16px;}
+.mock-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px;}
+.mock-stat{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:13px;}
+.mock-stat .n{font-family:'Montserrat',sans-serif;font-weight:800;color:#fff;font-size:24px;line-height:1;}
+.mock-stat .l{font-size:10px;color:rgba(255,255,255,.35);margin-top:5px;}
+.mock-map-placeholder{height:108px;background:rgba(26,92,255,.08);border:1px solid rgba(26,92,255,.18);border-radius:14px;display:grid;place-items:center;color:rgba(255,255,255,.28);font-size:11px;letter-spacing:.1em;position:relative;overflow:hidden;}
+.map-ping{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--blue);top:44%;left:56%;box-shadow:0 0 0 0 rgba(26,92,255,.45);animation:mapPing 2s ease-out infinite;}
+@keyframes mapPing{0%{box-shadow:0 0 0 0 rgba(26,92,255,.45)}100%{box-shadow:0 0 0 34px transparent}}
+
+/* CARDS */
+.grid{display:grid;gap:18px;}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr));}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr));}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr));}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px;transition:.24s;position:relative;overflow:hidden;}
+.card:hover{border-color:rgba(26,92,255,.45);box-shadow:var(--shadow);transform:translateY(-4px);}
+.dark .card{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.10);}
+.dark .card:hover{border-color:rgba(26,92,255,.50);box-shadow:none;}
+.card-icon{width:48px;height:48px;border-radius:15px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:24px;margin-bottom:18px;}
+.card.red-card .card-icon{background:var(--red-soft);color:var(--red);}
+.card.green-card .card-icon{background:var(--green-soft);color:var(--green);}
+.card h4{margin-bottom:10px;}
+.card p{font-size:14px;color:var(--slate);line-height:1.72;}
+.dark .card p{color:rgba(255,255,255,.56);}
+.card ul,.detail-list{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:9px;}
+.card li,.detail-list li{font-size:13px;color:var(--slate);line-height:1.55;position:relative;padding-left:18px;}
+.card li::before,.detail-list li::before{content:'✓';position:absolute;left:0;top:0;color:var(--blue);font-weight:900;}
+.dark .card li,.dark .detail-list li{color:rgba(255,255,255,.58);}
+.badge{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 10px;background:var(--blue-soft);color:var(--blue);font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;margin-bottom:13px;}
+.badge.red{background:var(--red-soft);color:var(--red)!important;}
+.badge.green{background:var(--green-soft);color:var(--green)!important;}
+
+/* EXECUTIVE SUMMARY */
+.summary-layout{display:grid;grid-template-columns:.88fr 1.12fr;gap:56px;align-items:start;}
+.summary-panel{background:var(--ink);color:#fff;border-radius:var(--radius-xl);padding:36px;position:sticky;top:96px;overflow:hidden;}
+.summary-panel::before{content:'';position:absolute;right:-90px;bottom:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(26,92,255,.38),transparent 70%);}
+.summary-panel h3{position:relative;z-index:1;margin-bottom:16px;}
+.summary-panel p{position:relative;z-index:1;color:rgba(255,255,255,.62);font-size:15px;line-height:1.75;}
+.summary-checks{display:flex;flex-direction:column;gap:12px;margin-top:24px;position:relative;z-index:1;}
+.summary-check{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:14px;}
+.summary-check b{color:#fff;font-size:14px;}
+.summary-check span{display:block;color:rgba(255,255,255,.50);font-size:12.5px;margin-top:2px;line-height:1.5;}
+.summary-check .tick{width:28px;height:28px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:#fff;font-weight:900;flex-shrink:0;}
+
+/* PROBLEM */
+.problem-map{margin-top:48px;border:1px solid var(--line);background:#fff;border-radius:var(--radius-xl);padding:34px;box-shadow:0 24px 70px rgba(12,20,36,.06);}
+.problem-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;}
+.problem-step{padding:18px;text-align:center;position:relative;}
+.problem-step:not(:last-child)::after{content:'→';position:absolute;right:-8px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:900;}
+.problem-step .time{font-family:'Montserrat',sans-serif;font-size:30px;font-weight:800;line-height:1;margin-bottom:10px;}
+.problem-step:nth-child(1) .time{color:var(--red)}
+.problem-step:nth-child(2) .time{color:var(--orange)}
+.problem-step:nth-child(3) .time{color:var(--yellow)}
+.problem-step:nth-child(4) .time{color:var(--blue)}
+.problem-step:nth-child(5) .time{color:var(--blue-d)}
+.problem-step h4{font-size:14px;letter-spacing:-.01em;margin-bottom:5px;}
+.problem-step p{font-size:12px;color:var(--muted);line-height:1.5;}
+
+/* DIAGRAM */
+.solution-diagram{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:46px;}
+.diagram-node{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;position:relative;min-height:190px;}
+.diagram-node.center{background:var(--ink);color:#fff;box-shadow:0 30px 80px rgba(12,20,36,.18);}
+.diagram-node.center h3,.diagram-node.center h4{color:#fff;}
+.diagram-node h4{margin-bottom:12px;}
+.diagram-node p{font-size:14px;color:var(--slate);line-height:1.68;}
+.diagram-node.center p{color:rgba(255,255,255,.58);}
+.diagram-arrow{position:absolute;right:-22px;top:50%;transform:translateY(-50%);width:26px;height:26px;background:var(--blue);color:#fff;border-radius:999px;display:grid;place-items:center;font-weight:900;z-index:4;}
+
+/* DEFINITION */
+.definition-layout{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:start;}
+.definition-box{border-left:4px solid var(--blue);padding:28px 30px;background:var(--blue-soft);border-radius:0 20px 20px 0;margin-top:26px;}
+.definition-box p{font-size:17px;color:var(--ink);line-height:1.75;font-weight:500;}
+.scope-table{border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;background:#fff;}
+.scope-row{display:grid;grid-template-columns:170px 1fr;border-bottom:1px solid var(--line);}
+.scope-row:last-child{border-bottom:none;}
+.scope-row .label{padding:18px 20px;background:var(--bg);font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);}
+.scope-row .value{padding:18px 20px;font-size:14px;color:var(--slate);line-height:1.65;}
+
+/* VALUE */
+.value-stack{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:42px;}
+.value-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;min-height:260px;}
+.value-card .num{font-family:'Montserrat',sans-serif;font-size:44px;font-weight:800;color:var(--blue);line-height:1;margin-bottom:16px;}
+.value-card p{font-size:14px;color:var(--slate);line-height:1.7;margin-top:8px;}
+
+/* HOW WORKS */
+.steps-layout{display:grid;grid-template-columns:.86fr 1.14fr;gap:58px;align-items:start;margin-top:48px;}
+.steps-left{position:sticky;top:96px;}
+.step-visual{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:11px;}
+.step-pill{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:.25s;}
+.step-pill.active{border-color:var(--blue);background:rgba(26,92,255,.06);box-shadow:0 10px 28px rgba(26,92,255,.10);}
+.step-pill-num{width:30px;height:30px;border-radius:10px;background:var(--blue);color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:12px;display:grid;place-items:center;flex-shrink:0;}
+.step-pill.done .step-pill-num{background:var(--green);}
+.step-block{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;margin-bottom:18px;transition:.25s;}
+.step-block:hover{border-color:rgba(26,92,255,.42);box-shadow:var(--shadow);}
+.step-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px;}
+.step-num-badge{width:40px;height:40px;border-radius:12px;background:var(--blue);color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:14px;display:grid;place-items:center;flex-shrink:0;}
+.step-block h4{font-size:20px;margin-bottom:5px;}
+.step-block p{font-size:15px;color:var(--slate);line-height:1.75;}
+.step-note{margin-top:14px;background:var(--bg);border-left:4px solid var(--blue);border-radius:0 12px 12px 0;padding:13px 15px;font-size:13px;color:var(--slate);line-height:1.6;}
+
+/* FEATURES */
+.feature-matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px;}
+.feature-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;}
+.feature-card h4{display:flex;align-items:center;gap:10px;font-size:17px;margin-bottom:12px;}
+.feature-card h4 span{width:34px;height:34px;border-radius:11px;background:var(--blue-soft);display:grid;place-items:center;font-size:17px;}
+.feature-card p{font-size:14px;color:var(--slate);line-height:1.68;}
+.feature-card .future{display:inline-flex;margin-top:14px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--orange);background:#FFF7ED;border-radius:999px;padding:5px 9px;}
+
+/* ARCHITECTURE */
+.arch-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius-xl);padding:32px;box-shadow:0 24px 74px rgba(12,20,36,.06);margin-top:44px;}
+.arch-grid{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:22px;align-items:stretch;}
+.arch-col{display:flex;flex-direction:column;gap:14px;}
+.arch-title{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.arch-box{border:1px solid var(--line);border-radius:16px;padding:17px;background:var(--bg);}
+.arch-box.darkbox{background:var(--ink);color:#fff;border-color:var(--ink);}
+.arch-box h4{font-size:15px;margin-bottom:6px;}
+.arch-box p{font-size:12.5px;color:var(--slate);line-height:1.55;}
+.arch-box.darkbox p{color:rgba(255,255,255,.56);}
+.arch-arrow{display:flex;align-items:center;justify-content:center;color:var(--blue);font-weight:900;font-size:22px;}
+
+/* IMPLEMENTATION */
+.phase-roadmap{position:relative;margin-top:48px;display:flex;flex-direction:column;gap:22px;}
+.phase{display:grid;grid-template-columns:210px 1fr;gap:24px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;}
+.phase-index{border-right:1px solid var(--line);padding-right:22px;}
+.phase-index .phase-num{font-family:'Montserrat',sans-serif;font-weight:800;font-size:42px;line-height:1;color:var(--blue);}
+.phase-index .phase-time{font-size:13px;color:var(--muted);font-weight:800;margin-top:8px;}
+.phase-content h4{font-size:22px;margin-bottom:8px;}
+.phase-content p{font-size:15px;color:var(--slate);line-height:1.72;}
+.phase-lists{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;}
+.mini-list{background:var(--bg);border-radius:16px;padding:16px;}
+.mini-list b{display:block;font-size:13px;color:var(--ink);margin-bottom:8px;}
+.mini-list ul{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.mini-list li{font-size:12.5px;color:var(--slate);line-height:1.45;padding-left:16px;position:relative;}
+.mini-list li::before{content:'•';position:absolute;left:0;color:var(--blue);font-weight:900;}
+
+/* REQUIREMENTS */
+.req-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px;}
+.req-card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;}
+.req-card header{padding:20px 22px;border-bottom:1px solid var(--line);background:var(--bg);}
+.req-card header h4{font-size:18px;}
+.req-card .req-body{padding:20px 22px;}
+.req-item{display:grid;grid-template-columns:170px 1fr;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line);}
+.req-item:last-child{border-bottom:none;}
+.req-item b{font-size:13px;color:var(--ink);}
+.req-item span{font-size:13px;color:var(--slate);line-height:1.55;}
+
+/* TEAM / CLIENT */
+.side-by-side{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:46px;}
+.responsibility{border-radius:var(--radius-xl);padding:30px;border:1px solid var(--line);background:#fff;}
+.responsibility.dark-r{background:var(--ink);border-color:var(--ink);color:#fff;}
+.responsibility h3{font-size:28px;margin-bottom:18px;}
+.responsibility.dark-r h3{color:#fff;}
+.res-line{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);}
+.responsibility.dark-r .res-line{border-bottom-color:rgba(255,255,255,.10);}
+.res-line:last-child{border-bottom:none;}
+.res-line .res-icon{width:34px;height:34px;border-radius:11px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;flex-shrink:0;}
+.responsibility.dark-r .res-line .res-icon{background:rgba(26,92,255,.18);color:#AFC7FF;}
+.res-line b{display:block;font-size:14px;margin-bottom:3px;}
+.res-line span{font-size:13px;color:var(--slate);line-height:1.55;}
+.responsibility.dark-r .res-line span{color:rgba(255,255,255,.56);}
+
+/* TIMELINE AND BUDGET */
+.timeline-board{margin-top:46px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.timeline-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;position:relative;overflow:hidden;}
+.timeline-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--blue);}
+.timeline-card:nth-child(2)::before{background:var(--green)}
+.timeline-card:nth-child(3)::before{background:var(--orange)}
+.timeline-card:nth-child(4)::before{background:var(--red)}
+.timeline-card .duration{font-family:'Montserrat',sans-serif;font-weight:800;font-size:28px;color:var(--blue);line-height:1;margin-bottom:12px;}
+.timeline-card h4{font-size:17px;margin-bottom:8px;}
+.timeline-card p{font-size:13px;color:var(--slate);line-height:1.6;}
+.budget-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:42px;}
+.budget-table th,.budget-table td{padding:17px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;}
+.budget-table th{background:var(--ink);color:#fff;font-size:12px;text-transform:uppercase;letter-spacing:.1em;}
+.budget-table td{font-size:14px;color:var(--slate);line-height:1.55;}
+.budget-table tr:last-child td{border-bottom:none;}
+.budget-table td:first-child{font-weight:800;color:var(--ink);}
+
+/* RISK */
+.risk-list{display:flex;flex-direction:column;gap:14px;margin-top:42px;}
+.risk-row{display:grid;grid-template-columns:1.1fr .55fr 1.35fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;}
+.risk-cell{padding:18px;border-right:1px solid var(--line);}
+.risk-cell:last-child{border-right:none;}
+.risk-cell b{font-size:14px;color:var(--ink);display:block;margin-bottom:5px;}
+.risk-cell span{font-size:13px;color:var(--slate);line-height:1.55;}
+.risk-level{display:inline-flex;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;}
+.risk-high{background:var(--red-soft);color:var(--red);}
+.risk-medium{background:#FFF7ED;color:var(--orange);}
+.risk-low{background:var(--green-soft);color:var(--green);}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px;}
+.kpi{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);border-radius:22px;padding:24px;}
+.kpi .kpi-num{font-family:'Montserrat',sans-serif;font-size:38px;font-weight:800;color:var(--blue);line-height:1;margin-bottom:10px;}
+.kpi h4{font-size:16px;margin-bottom:8px;}
+.kpi p{font-size:13px;color:rgba(255,255,255,.55);line-height:1.58;}
+
+/* FAQ */
+.faq-wrap{margin-top:42px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;}
+summary{cursor:pointer;font-weight:900;color:var(--ink);font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:16px;}
+summary::-webkit-details-marker{display:none;}
+summary::after{content:'+';font-size:20px;color:var(--blue);line-height:1;}
+details[open] summary::after{content:'–';}
+details p{font-size:14px;color:var(--slate);line-height:1.72;margin-top:13px;}
+
+/* REFERENCES */
+.ref-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px;}
+.ref-card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);border-radius:20px;padding:22px;}
+.ref-card h4{font-size:16px;margin-bottom:10px;}
+.ref-card p{font-size:13px;color:rgba(255,255,255,.56);line-height:1.6;margin-bottom:14px;}
+.ref-card a{font-size:12px;color:#AFC7FF;text-decoration:none;font-weight:800;word-break:break-word;}
+
+/* CONTACT */
+#contact{background:var(--ink);color:#fff;min-height:auto;}
+.contact-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:42px;align-items:start;}
+.contact-card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);border-radius:var(--radius-xl);padding:30px;}
+.contact-row{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.10);}
+.contact-row:last-child{border-bottom:none;}
+.contact-row .ci{width:38px;height:38px;border-radius:13px;background:rgba(26,92,255,.18);display:grid;place-items:center;color:#AFC7FF;flex-shrink:0;}
+.contact-row b{display:block;color:#fff;font-size:14px;margin-bottom:3px;}
+.contact-row a,.contact-row span{color:rgba(255,255,255,.62);font-size:14px;text-decoration:none;line-height:1.5;}
+.contact-form{background:#fff;color:var(--ink);border-radius:var(--radius-xl);padding:30px;box-shadow:0 34px 90px rgba(0,0,0,.18);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;}
+.field.full{grid-column:1/-1;}
+.field label{font-size:12px;font-weight:900;color:var(--slate);letter-spacing:.06em;text-transform:uppercase;}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px 14px;font-size:14px;color:var(--ink);outline:none;transition:.2s;background:#fff;}
+.field textarea{min-height:132px;resize:vertical;}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(26,92,255,.08);}
+.form-help{font-size:12px;color:var(--muted);line-height:1.55;margin-top:10px;}
+.form-status{
+  display:none;
+  margin-top:12px;
+  padding:12px 14px;
+  border-radius:14px;
+  font-size:13px;
+  line-height:1.45;
+  border:1px solid rgba(16,62,245,.18);
+  background:rgba(16,62,245,.06);
+  color:var(--blue);
+}
+.form-status.show{display:block;}
+.form-status.error{border-color:rgba(229,37,26,.25);background:rgba(229,37,26,.06);color:var(--red);}
+
+
+/* FLOATING CONTACT */
+.float-contact{position:fixed;right:22px;bottom:22px;z-index:480;background:var(--red);border-color:var(--red);color:#fff;border-radius:999px;padding:13px 18px;box-shadow:0 18px 40px rgba(229,37,26,.28);}
+.modal-backdrop{position:fixed;inset:0;background:rgba(12,20,36,.68);backdrop-filter:blur(8px);z-index:700;display:none;align-items:center;justify-content:center;padding:22px;}
+.modal-backdrop.open{display:flex;}
+.modal{background:#fff;border-radius:28px;max-width:740px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 50px 150px rgba(0,0,0,.42);}
+.modal-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding:26px 28px;border-bottom:1px solid var(--line);}
+.modal-head h3{font-size:28px;}
+.close-modal{border:1px solid var(--line);background:#fff;border-radius:12px;width:40px;height:40px;cursor:pointer;font-size:22px;color:var(--slate);}
+.modal-body{padding:28px;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease;}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* PRINT */
+@media print{
+  nav,.scroll-progress,.float-contact,.modal-backdrop,.hero-ctas,.nav-actions{display:none!important;}
+  body{background:#fff;color:#000;}
+  .chapter,#cover{min-height:auto;page-break-inside:avoid;padding:38px 26px!important;display:block;}
+  #cover{background:#fff!important;color:#000!important;}
+  #cover h1,.dark h1,.dark h2,.dark h3,.dark h4{color:#000!important;}
+  .dark{background:#fff!important;color:#000!important;}
+  .dark .lead,.dark .body-text,.dark .card p,.dark .card li{color:#333!important;}
+  .hero-right{display:none!important;}
+  .card,.phase,.timeline-card,.risk-row,.budget-table,.req-card,.arch-wrap{box-shadow:none!important;break-inside:avoid;}
+}
+
+/* RESPONSIVE */
+@media(max-width:1120px){
+  .nav-chapters{display:none;position:absolute;top:66px;left:16px;right:16px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px;flex-direction:column;align-items:flex-start;gap:14px;}
+  .nav-chapters.open{display:flex;}
+  .mobile-menu-btn{display:block;}
+  .summary-layout,.definition-layout,.steps-layout,.contact-layout,.side-by-side{grid-template-columns:1fr;}
+  .summary-panel,.steps-left{position:static;}
+  .feature-matrix,.grid.three,.ref-grid{grid-template-columns:repeat(2,1fr);}
+  .value-stack,.timeline-board,.kpi-grid{grid-template-columns:repeat(2,1fr);}
+  .arch-grid{grid-template-columns:1fr;}
+  .arch-arrow{transform:rotate(90deg);}
+}
+@media(max-width:860px){
+  #cover{grid-template-columns:1fr;}
+  .hero-right{min-height:520px;border-left:none;border-top:1px solid rgba(255,255,255,.06);}
+  .section-head{display:block;}
+  .section-head .lead{margin-top:20px;}
+  .grid.two,.grid.three,.grid.four,.feature-matrix,.req-grid,.phase-lists,.faq-wrap,.ref-grid{grid-template-columns:1fr;}
+  .solution-diagram{grid-template-columns:1fr;}
+  .diagram-arrow{display:none;}
+  .problem-flow{grid-template-columns:1fr;}
+  .problem-step{text-align:left;border-bottom:1px solid var(--line);}
+  .problem-step:last-child{border-bottom:none;}
+  .problem-step:not(:last-child)::after{display:none;}
+  .phase{grid-template-columns:1fr;}
+  .phase-index{border-right:none;border-bottom:1px solid var(--line);padding-right:0;padding-bottom:18px;}
+  .risk-row{grid-template-columns:1fr;}
+  .risk-cell{border-right:none;border-bottom:1px solid var(--line);}
+  .risk-cell:last-child{border-bottom:none;}
+  .scope-row,.req-item{grid-template-columns:1fr;gap:0;}
+  .value-stack,.timeline-board,.kpi-grid{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .float-contact{left:16px;right:16px;justify-content:center;}
+  .nav-actions .primary-btn,.nav-lang{display:none;}
+  .chapter{padding:96px 6vw 72px;}
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   HIGH-END TECHNOLOGY TYPOGRAPHY SYSTEM
+   Cleaner Montserrat scale for a government + premium tech feel.
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --type-display: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --type-body: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+html{
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+}
+body{
+  font-family: var(--type-body);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.66;
+  letter-spacing: -0.006em;
+}
+h1,h2,h3,h4,
+.nav-id,
+.mock-app-name,
+.mock-alert-name,
+.card h4,
+.feature-card h4,
+.arch-title,
+.phase-title,
+.budget-total,
+.c-stat .big{
+  font-family: var(--type-display);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+h1{
+  font-size: clamp(46px, 6.25vw, 82px);
+  line-height: 0.98;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+h2{
+  font-size: clamp(32px, 4.2vw, 54px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  max-width: 1080px;
+}
+h3{
+  font-size: clamp(21px, 2.15vw, 29px);
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+h4{
+  font-size: 16px;
+  line-height: 1.28;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+}
+.lead,
+.hero-copy{
+  font-size: clamp(17px, 1.62vw, 20px);
+  font-weight: 400;
+  line-height: 1.66;
+  letter-spacing: -0.012em;
+}
+.body-text,
+.summary-panel p,
+.card p,
+.diagram-node p,
+.feature-card p,
+.arch-box p,
+.budget-card p,
+.timeline-card p,
+.phase-card p,
+.step-block p,
+.step-note,
+.scope-row .value,
+.faq p,
+.form-help{
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.72;
+  letter-spacing: -0.004em;
+}
+.card li,
+.detail-list li,
+.summary-check span,
+.problem-step p,
+.small-note,
+.meta-pill,
+.mock-alert-detail,
+.mock-sub,
+.contact-item p{
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.56;
+  letter-spacing: -0.002em;
+}
+.kicker,
+.chapter-label,
+.badge,
+.hero-tag,
+.nav-chapters a,
+.nav-lang,
+.outline-btn,
+.primary-btn,
+.ghost-btn,
+.stage-tag,
+.feature-card .future,
+.scope-row .label,
+.field label{
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.075em;
+}
+.nav-id{
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.nav-chapters a{
+  font-size: 12.2px;
+  text-transform: none;
+  letter-spacing: -0.005em;
+  font-weight: 500;
+}
+.nav-lang,
+.outline-btn,
+.primary-btn,
+.ghost-btn{
+  font-size: 12.2px;
+  font-weight: 650;
+  letter-spacing: -0.004em;
+}
+.hero-tag,
+.kicker{
+  font-weight: 700;
+  letter-spacing: 0.085em;
+}
+#cover h1{
+  max-width: 760px;
+}
+#cover h1 span{
+  letter-spacing: -0.055em;
+}
+.hero-copy{
+  max-width: 680px;
+  color: rgba(255,255,255,.66);
+}
+.meta-pill{
+  font-size: 12.3px;
+  font-weight: 550;
+}
+.mock-app-name{
+  font-size: 13.2px;
+  font-weight: 700;
+}
+.mock-alert-name{
+  font-size: 19px;
+  font-weight: 700;
+}
+.mock-badge{
+  font-size: 9.5px;
+  font-weight: 700;
+}
+.mock-stat .n,
+.problem-step .time,
+.fact-num,
+.c-stat .big{
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+.mock-stat .n{
+  font-size: 22px;
+}
+.problem-step .time{
+  font-size: 27px;
+}
+.c-stat .big{
+  font-size: clamp(32px, 4vw, 44px);
+}
+.card,
+.feature-card,
+.arch-box,
+.timeline-card,
+.phase-card,
+.budget-card,
+.summary-check,
+.problem-map,
+.scope-table{
+  letter-spacing: -0.004em;
+}
+.card h4,
+.feature-card h4,
+.arch-box h4,
+.timeline-card h4,
+.phase-card h4,
+.budget-card h4,
+.summary-check b,
+.problem-step h4,
+.step-block h4,
+.contact-item h4{
+  font-size: 15.2px;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+}
+.section-head{
+  align-items: flex-start;
+}
+.section-head .lead{
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.64;
+}
+.chapter-label{
+  margin-bottom: 26px;
+}
+.card{
+  padding: 26px;
+}
+.summary-panel h3{
+  font-size: clamp(23px, 2vw, 28px);
+}
+.summary-check b{
+  display:block;
+  margin-bottom:2px;
+}
+.definition-box p{
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.68;
+}
+.form-title,
+.modal-head h3{
+  font-weight: 700;
+}
+input, textarea, select{
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.004em;
+}
+
+@media(max-width:960px){
+  h1{font-size: clamp(42px, 12vw, 64px);line-height:1;}
+  h2{font-size: clamp(30px, 8vw, 44px);line-height:1.1;}
+  h3{font-size: clamp(21px, 5.6vw, 27px);}
+  .lead,.hero-copy{font-size: 16.5px;line-height:1.62;}
+  .body-text,.card p,.feature-card p,.arch-box p,.step-block p{font-size:14px;}
+  .nav-id{font-size:14px;}
+}
+@media(max-width:560px){
+  body{font-size:15px;}
+  h1{font-size: clamp(38px, 13vw, 54px);letter-spacing:-0.048em;}
+  h2{font-size: clamp(28px, 9vw, 38px);letter-spacing:-0.04em;}
+  .lead,.hero-copy{font-size:16px;}
+  .chapter-label,.kicker,.hero-tag{font-size:10.8px;letter-spacing:.07em;}
+}
+
+
+
+/* ─────────────────────────────────────────────────────────────
+   BLUE CORP / AQUA CYAN BRAND REFRESH
+   Content is untouched. This layer only changes colour, spacing,
+   surfaces and decorative UI treatment.
+   Palette inspired by the supplied branding reference:
+   Blue Corp #103EF5 · Soft Sky Blue #7FAFFF · Aqua Cyan #38DDF2
+   White #FFFFFF · Charcoal Black #191919 · Blue Black #24262D
+   Deep Blue #36405E · Light Blue Grey #D2E7FC · Grey #F5F5F5
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --blue:#103EF5;
+  --blue-d:#0929B8;
+  --blue-soft:#EEF6FF;
+  --aqua:#38DDF2;
+  --sky:#7FAFFF;
+  --light-blue-grey:#D2E7FC;
+  --ink:#191919;
+  --ink-2:#24262D;
+  --blue-black:#24262D;
+  --deep-blue:#36405E;
+  --slate:#36405E;
+  --muted:#7C879C;
+  --line:#D2E7FC;
+  --bg:#F5F8FE;
+  --white:#FFFFFF;
+  --red:#E5251A;
+  --red-soft:#FFF5F4;
+  --green:#22C7D7;
+  --green-soft:#E9FBFE;
+  --orange:#7FAFFF;
+  --yellow:#38DDF2;
+  --shadow:0 28px 90px rgba(16,62,245,.10);
+  --shadow-soft:0 18px 60px rgba(36,38,45,.08);
+  --brand-gradient:linear-gradient(112deg,#103EF5 0%,#174BFA 38%,#2C8FF6 70%,#38DDF2 100%);
+  --brand-gradient-soft:linear-gradient(122deg,rgba(16,62,245,.10) 0%,rgba(127,175,255,.14) 52%,rgba(56,221,242,.22) 100%);
+  --brand-dark-gradient:radial-gradient(circle at 18% 18%,rgba(16,62,245,.52),transparent 30%),radial-gradient(circle at 82% 30%,rgba(56,221,242,.35),transparent 28%),linear-gradient(135deg,#191919 0%,#24262D 48%,#103EF5 115%);
+}
+body{
+  background:#F5F8FE;
+  color:var(--ink);
+}
+::selection{background:rgba(56,221,242,.34);color:#101624;}
+.scroll-progress-bar{
+  background:linear-gradient(90deg,#103EF5 0%,#7FAFFF 48%,#38DDF2 100%);
+  box-shadow:0 0 16px rgba(56,221,242,.45);
+}
+nav{
+  background:rgba(255,255,255,.78);
+  border-bottom:1px solid rgba(210,231,252,.88);
+  backdrop-filter:blur(22px) saturate(145%);
+}
+nav.scrolled{
+  background:rgba(255,255,255,.90);
+  box-shadow:0 18px 70px rgba(36,38,45,.10);
+}
+.nav-mark{
+  background:var(--brand-gradient);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 14px 30px rgba(16,62,245,.22);
+}
+.nav-mark::after{
+  background:var(--aqua);
+  box-shadow:0 0 0 0 rgba(56,221,242,.42);
+}
+.nav-chapters a:hover{color:#103EF5;}
+.nav-lang,.outline-btn,.primary-btn,.ghost-btn{
+  border-color:rgba(210,231,252,.95);
+  box-shadow:none;
+}
+.primary-btn{
+  background:var(--brand-gradient);
+  border-color:rgba(255,255,255,.18);
+  box-shadow:0 18px 42px rgba(16,62,245,.26);
+}
+.primary-btn:hover{
+  background:linear-gradient(112deg,#0929B8 0%,#103EF5 45%,#38DDF2 100%);
+  border-color:rgba(255,255,255,.22);
+  box-shadow:0 24px 58px rgba(16,62,245,.32);
+}
+.outline-btn:hover,.nav-lang:hover{
+  border-color:rgba(16,62,245,.42);
+  background:#F7FBFF;
+  color:#103EF5;
+}
+.float-contact{
+  background:var(--brand-gradient)!important;
+  border-color:rgba(255,255,255,.18)!important;
+  color:#fff!important;
+  box-shadow:0 22px 55px rgba(16,62,245,.32),0 0 0 1px rgba(255,255,255,.15) inset!important;
+}
+
+/* premium slide-like section surfaces */
+.chapter.soft{
+  background:linear-gradient(135deg,#FFFFFF 0%,#F5F8FE 46%,#EAF6FF 100%);
+}
+.chapter.white{
+  background:linear-gradient(135deg,#FFFFFF 0%,#FFFFFF 64%,#F2FAFF 100%);
+}
+.chapter.blue-soft{
+  background:linear-gradient(135deg,#FFFFFF 0%,#EEF6FF 50%,#DDF8FE 100%);
+}
+.chapter.red-soft{
+  background:linear-gradient(135deg,#FFFFFF 0%,#F5F8FE 62%,#E9FBFE 100%);
+}
+.chapter.dark,
+#contact{
+  background:var(--brand-dark-gradient)!important;
+}
+.chapter.soft::after,
+.chapter.white::after,
+.chapter.blue-soft::after{
+  content:'';
+  position:absolute;
+  right:-12vw;
+  top:9%;
+  width:42vw;
+  height:42vw;
+  border-radius:999px;
+  background:radial-gradient(circle,rgba(56,221,242,.22),rgba(127,175,255,.10) 44%,transparent 70%);
+  filter:blur(2px);
+  pointer-events:none;
+  z-index:0;
+}
+.chapter.dark::after,
+#contact::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.30;
+  background-image:url("data:image/svg+xml,%3Csvg width='1400' height='900' viewBox='0 0 1400 900' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-120 600L470 940C545 984 642 957 686 883C730 809 703 712 629 668L39 328C-36 284-133 311-177 385C-221 459-194 556-120 600Z' stroke='%23D2E7FC' stroke-opacity='.42' stroke-width='3'/%3E%3Cpath d='M240 140L830 480C905 524 1002 497 1046 423C1090 349 1063 252 989 208L399-132C324-176 227-149 183-75C139-1 166 96 240 140Z' stroke='%23D2E7FC' stroke-opacity='.30' stroke-width='3'/%3E%3Cpath d='M880 170L1470 510C1545 554 1642 527 1686 453C1730 379 1703 282 1629 238L1039-102C964-146 867-119 823-45C779 29 806 126 880 170Z' stroke='%23D2E7FC' stroke-opacity='.32' stroke-width='3'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center;
+}
+.max,.wide,.hero-left > *, .summary-layout,.section-head,.grid,.timeline-board,.contact-layout,.steps-layout,.definition-layout{
+  position:relative;
+  z-index:1;
+}
+
+/* cover becomes closer to the supplied blue/aqua brand */
+#cover{
+  background:var(--brand-gradient);
+}
+#cover::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg width='1600' height='900' viewBox='0 0 1600 900' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-160 560L518 951C593 994 690 968 734 893C777 818 751 721 676 678L-2 287C-77 244-174 270-218 345C-261 420-235 517-160 560Z' stroke='%23D2E7FC' stroke-opacity='.40' stroke-width='2.5'/%3E%3Cpath d='M255 154L933 545C1008 588 1105 562 1149 487C1192 412 1166 315 1091 272L413-119C338-162 241-136 197-61C154 14 180 111 255 154Z' stroke='%23D2E7FC' stroke-opacity='.32' stroke-width='2.5'/%3E%3Cpath d='M900 160L1578 551C1653 594 1750 568 1794 493C1837 418 1811 321 1736 278L1058-113C983-156 886-130 842-55C799 20 825 117 900 160Z' stroke='%23D2E7FC' stroke-opacity='.34' stroke-width='2.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:cover;
+  opacity:.92;
+}
+#cover::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 35% 72%,rgba(25,25,25,.48),transparent 30%),linear-gradient(90deg,rgba(16,62,245,.12),rgba(56,221,242,.06));
+  pointer-events:none;
+}
+.hero-left{
+  z-index:2;
+}
+.hero-left::before{
+  background:radial-gradient(circle at 18% 28%,rgba(255,255,255,.16),transparent 32%),radial-gradient(circle at 0% 86%,rgba(25,25,25,.34),transparent 32%);
+}
+.hero-right{
+  border-left:1px solid rgba(255,255,255,.18);
+}
+.hero-grid{
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px, transparent 1px);
+  opacity:.40;
+}
+.hero-ring{
+  border-color:rgba(210,231,252,.30);
+}
+.hero-ring.r2{
+  border-color:rgba(255,255,255,.18);
+}
+.hero-tag,.kicker{
+  background:rgba(255,255,255,.13);
+  border-color:rgba(255,255,255,.28);
+  color:#FFFFFF;
+  backdrop-filter:blur(12px);
+}
+.hero-tag .pulse{
+  background:#38DDF2;
+}
+#cover h1 span{
+  color:#FFFFFF;
+  text-shadow:0 0 34px rgba(56,221,242,.22);
+}
+.hero-copy{
+  color:rgba(255,255,255,.78)!important;
+}
+.meta-pill{
+  border-color:rgba(255,255,255,.24);
+  background:rgba(255,255,255,.11);
+  color:rgba(255,255,255,.82);
+  backdrop-filter:blur(12px);
+}
+.mock-screen{
+  background:linear-gradient(145deg,rgba(25,25,25,.92),rgba(36,38,45,.92));
+  border-color:rgba(210,231,252,.18);
+  box-shadow:0 54px 130px rgba(25,25,25,.48),0 0 0 1px rgba(255,255,255,.08) inset;
+}
+.mock-logo,.mock-alert-btn,.step-num-badge,.step-pill-num,.diagram-arrow,.bf-circle{
+  background:var(--brand-gradient)!important;
+}
+.mock-alert-card{
+  background:linear-gradient(135deg,rgba(16,62,245,.20),rgba(56,221,242,.10));
+  border-color:rgba(127,175,255,.34);
+}
+.mock-badge{
+  background:rgba(255,255,255,.14);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.18);
+}
+.mock-map-placeholder{
+  background:linear-gradient(135deg,rgba(16,62,245,.22),rgba(56,221,242,.12));
+  border-color:rgba(127,175,255,.30);
+}
+.map-ping{
+  background:#38DDF2;
+  box-shadow:0 0 0 0 rgba(56,221,242,.52);
+}
+
+/* cards, panels, tables */
+.card,.feature-card,.timeline-card,.phase-card,.budget-card,.req-card,.faq,.scope-table,.problem-map,.arch-wrap,.risk-table,.budget-table,.contact-form,.modal{
+  background:rgba(255,255,255,.78);
+  border-color:rgba(210,231,252,.86);
+  box-shadow:0 18px 60px rgba(36,38,45,.065);
+  backdrop-filter:blur(18px) saturate(120%);
+}
+.card:hover,.feature-card:hover,.timeline-card:hover,.phase-card:hover,.budget-card:hover,.req-card:hover,.faq:hover{
+  border-color:rgba(16,62,245,.32);
+  box-shadow:0 28px 90px rgba(16,62,245,.12);
+}
+.card-icon,.feature-icon,.req-icon,.contact-row .ci{
+  background:linear-gradient(135deg,rgba(16,62,245,.12),rgba(56,221,242,.18))!important;
+  color:#103EF5!important;
+  border:1px solid rgba(210,231,252,.85);
+}
+.card.red-card .card-icon,.badge.red{
+  background:linear-gradient(135deg,rgba(16,62,245,.10),rgba(56,221,242,.18))!important;
+  color:#103EF5!important;
+}
+.badge,.badge.green{
+  background:rgba(238,246,255,.82)!important;
+  color:#103EF5!important;
+  border:1px solid rgba(210,231,252,.92);
+}
+.detail-list li::before,.card li::before{
+  color:#103EF5;
+}
+.summary-panel,.diagram-node.center,.budget-table th{
+  background:linear-gradient(135deg,#191919 0%,#24262D 48%,#103EF5 145%)!important;
+}
+.summary-panel::before{
+  background:radial-gradient(circle,rgba(56,221,242,.32),transparent 70%);
+}
+.summary-check{
+  background:rgba(255,255,255,.07);
+  border-color:rgba(210,231,252,.14);
+}
+.summary-check .tick{
+  background:var(--brand-gradient);
+}
+.definition-box{
+  background:linear-gradient(135deg,rgba(16,62,245,.08),rgba(56,221,242,.16));
+  border-left-color:#103EF5;
+}
+.scope-row .label{
+  background:linear-gradient(135deg,#F5F8FE,#EEF6FF);
+  color:#103EF5;
+}
+.solution-diagram .diagram-node{
+  box-shadow:0 18px 70px rgba(36,38,45,.07);
+}
+.arch-box,.phase-list,.phase-card,
+.req-item,.risk-cell,.faq{
+  border-color:rgba(210,231,252,.88)!important;
+}
+.arch-title,.phase-title,.risk-level,.budget-total,.c-stat .big,.problem-step .time{
+  color:#103EF5!important;
+}
+.problem-step:nth-child(2) .time{color:#2E6BFB!important;}
+.problem-step:nth-child(3) .time{color:#43A8F5!important;}
+.problem-step:nth-child(4) .time{color:#38DDF2!important;}
+.problem-step:nth-child(5) .time{color:#36405E!important;}
+.problem-flow::before,
+.timeline-card::before{
+  background:linear-gradient(90deg,#103EF5,#38DDF2)!important;
+}
+.timeline-card:nth-child(2)::before,
+.timeline-card:nth-child(3)::before,
+.timeline-card:nth-child(4)::before{
+  background:linear-gradient(90deg,#103EF5,#7FAFFF,#38DDF2)!important;
+}
+.timeline-card .duration{
+  color:#103EF5;
+}
+.feature-card .future{
+  background:rgba(56,221,242,.12)!important;
+  color:#103EF5!important;
+  border:1px solid rgba(56,221,242,.25);
+}
+
+/* form and contact */
+#contact{
+  position:relative;
+  overflow:hidden;
+}
+.contact-card{
+  background:rgba(255,255,255,.07);
+  border-color:rgba(210,231,252,.16);
+  box-shadow:0 28px 90px rgba(0,0,0,.18);
+}
+.contact-form input,.contact-form textarea,.contact-form select,
+input,textarea,select{
+  border-color:rgba(210,231,252,.95)!important;
+  background:#FAFDFF!important;
+}
+input:focus,textarea:focus,select:focus{
+  outline:none!important;
+  border-color:#103EF5!important;
+  box-shadow:0 0 0 4px rgba(16,62,245,.10)!important;
+}
+.modal-head{
+  background:linear-gradient(135deg,#FFFFFF 0%,#F5F8FE 60%,#E9FBFE 100%);
+}
+.close-modal:hover{
+  border-color:#103EF5;
+  color:#103EF5;
+}
+
+/* dark sections keep white content and blue/aqua depth */
+.dark .card,.dark .feature-card,.dark .timeline-card,.dark .phase-card,.dark .budget-card,.dark .req-card,.dark .faq{
+  background:rgba(255,255,255,.065);
+  border-color:rgba(210,231,252,.14);
+  box-shadow:none;
+}
+.dark .card:hover,.dark .feature-card:hover{
+  border-color:rgba(56,221,242,.32);
+  background:rgba(255,255,255,.085);
+}
+.dark .chapter-label .num,.dark .accent{
+  color:#38DDF2!important;
+}
+.dark .kicker{
+  color:#fff;
+}
+.dark .card-icon,.dark .feature-icon,.dark .req-icon{
+  background:rgba(255,255,255,.08)!important;
+  color:#38DDF2!important;
+  border-color:rgba(210,231,252,.14);
+}
+.dark .body-text,.dark .lead,.dark .small-note,.dark .card p,.dark .card li,.dark .detail-list li{
+  color:rgba(255,255,255,.68)!important;
+}
+
+@media(max-width:960px){
+  .chapter.soft::after,.chapter.white::after,.chapter.blue-soft::after{width:70vw;height:70vw;right:-35vw;top:4%;}
+  #cover::before{background-size:auto 100%;background-position:center right;}
+}
+@media(max-width:560px){
+  nav{background:rgba(255,255,255,.92);}
+  .float-contact{box-shadow:0 18px 44px rgba(16,62,245,.30)!important;}
+}
+
+</style>
+</head>
+<body>
+<div class="scroll-progress"><div class="scroll-progress-bar" id="prog"></div></div>
+
+<nav id="nav">
+  <a href="#cover" class="nav-id" aria-label="Македонски Алерт почетна">
+    <div class="nav-mark"><span>MA</span></div>
+    <span>Македонски Алерт</span>
+  </a>
+  <ul class="nav-chapters" id="navChapters">
+    <li><a href="#executive">Резиме</a></li>
+    <li><a href="#problem">Проблем</a></li>
+    <li><a href="#solution">Решение</a></li>
+    <li><a href="#how">Како работи</a></li>
+    <li><a href="#architecture">Архитектура</a></li>
+    <li><a href="#implementation">Имплементација</a></li>
+    <li><a href="#budget">Буџет</a></li>
+    <li><a href="#contact">Контакт</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="primary-btn" onclick="openContact()">Контакт</button>
+    <button class="mobile-menu-btn" id="menuBtn" aria-label="Отвори мени">☰</button>
+  </div>
+</nav>
+
+<!-- COVER -->
+<section id="cover" class="dark">
+  <div class="hero-left">
+    <div class="hero-tag reveal"><span class="pulse"></span> Национална платформа за итни јавни тревоги</div>
+    <h1 class="reveal d1">Македонски<br>Алерт<span>Секунда може да спаси живот.</span></h1>
+    <p class="hero-copy reveal d2">Детален проектен план за воспоставување национален дигитален систем за брзо пријавување, верификација, лоцирање и јавна дистрибуција на информации за исчезнати деца и лица, со институционална контрола, безбедна технологија и јасен оперативен протокол.</p>
+    <div class="hero-meta reveal d3">
+      <div class="meta-pill">Верзија: 1.0 — Владин предлог</div>
+      <div class="meta-pill">Датум: 09.07.2026</div>
+      <div class="meta-pill">Статус: Концепт за разгледување</div>
+    </div>
+    <div class="hero-ctas reveal d4">
+      <a class="primary-btn" href="#executive">Почни со планот</a>
+      <button class="ghost-btn" onclick="openContact()">Закажи состанок</button>
+      <a class="ghost-btn" href="#implementation">Види фази</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-grid"></div>
+    <div class="hero-ring"></div><div class="hero-ring r2"></div>
+    <div class="hero-alert-mock reveal d2">
+      <div class="mock-screen">
+        <div class="mock-header">
+          <div class="mock-logo">🚨</div>
+          <div><div class="mock-app-name">Македонски Алерт</div><div class="mock-sub">Официјален случај · МВР верификуван</div></div>
+          <div class="mock-status"><div class="dot"></div> Активен</div>
+        </div>
+        <div class="mock-alert-card">
+          <div class="mock-badge">ИТНА ТРЕВОГА</div>
+          <div class="mock-alert-name">Исчезнато дете</div>
+          <div class="mock-alert-detail">Последна позната локација · Време · Опис · Фотографија · Пријава на сведоштво</div>
+          <div class="mock-alert-btn">Пријави информација →</div>
+        </div>
+        <div class="mock-row">
+          <div class="mock-stat"><div class="n">01</div><div class="l">Пријава</div></div>
+          <div class="mock-stat"><div class="n">02</div><div class="l">Верификација</div></div>
+          <div class="mock-stat"><div class="n">03</div><div class="l">Тревога</div></div>
+        </div>
+        <div class="mock-map-placeholder">ГЕО-НАСОЧЕНА ТРЕВОГА<div class="map-ping"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXECUTIVE SUMMARY -->
+<section id="executive" class="chapter white">
+  <div class="wide summary-layout">
+    <div class="summary-panel reveal">
+      <div class="chapter-label"><span class="num">01</span><span class="bar"></span> Executive Summary</div>
+      <h3>Една страница што ја објаснува целата идеја.</h3>
+      <p>Македонски Алерт е национален систем што ги поврзува граѓаните, полицијата, институциите, медиумите и телекомуникациските канали во еден брз и контролиран процес за алармирање при исчезнати деца и лица.</p>
+      <div class="summary-checks">
+        <div class="summary-check"><div class="tick">✓</div><div><b>Што прави?</b><span>Прифаќа пријави, овозможува службена проверка, испраќа тревоги и собира сведоштва.</span></div></div>
+        <div class="summary-check"><div class="tick">✓</div><div><b>Зошто е важно?</b><span>Ги намалува изгубените часови, го намалува хаосот на социјалните мрежи и создава официјален јавен канал.</span></div></div>
+        <div class="summary-check"><div class="tick">✓</div><div><b>Очекуван исход</b><span>Побрза реакција, поголема јавна свест, подобра институционална координација и повисока доверба.</span></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="kicker reveal d1">Краток преглед</div>
+      <h2 class="reveal d2">Од хаотични објави до официјален национален протокол.</h2>
+      <p class="lead reveal d3">Денес, кога исчезнува дете или лице, информациите често се шират преку приватни профили, Facebook групи, медиумски објави и телефонски повици без единствен систем за контрола, верификација и мерење. Македонски Алерт предлага централизирана, но контролирана дигитална инфраструктура што овозможува брза реакција без да се жртвува безбедноста, приватноста и официјалната постапка.</p>
+      <div class="grid two" style="margin-top:34px">
+        <div class="card reveal"><div class="card-icon">🎯</div><h4>Главна цел</h4><p>Да се воспостави национален механизам преку кој службено потврдена тревога може да стигне до релевантна јавност за минути, не за часови или денови.</p></div>
+        <div class="card reveal d1"><div class="card-icon">🏛️</div><h4>Институционална улога</h4><p>Системот не ја заменува полицијата. Напротив, полицијата останува единствениот официјален активатор на јавна тревога, а технологијата ја забрзува постапката.</p></div>
+        <div class="card reveal d2"><div class="card-icon">📲</div><h4>Прва фаза</h4><p>Мобилна апликација, веб-портал, административен панел, модерација, МВР верификација, push нотификации, карта и пријави на сведоштва.</p></div>
+        <div class="card reveal d3"><div class="card-icon">📡</div><h4>Втора фаза</h4><p>Интеграција со ТВ, радио, телекоми, дигитални билборди, портали и официјални социјални канали за национален broadcast.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem" class="chapter soft">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">02</span><span class="bar"></span> The Problem</div>
+    <div class="section-head">
+      <div>
+        <h2 class="reveal">Проблемот не е само исчезнувањето. Проблемот е времето помеѓу исчезнувањето и организираниот одговор.</h2>
+      </div>
+      <p class="lead reveal d1">Кога системот нема централна точка, секоја минута се троши на прашања: кој ја има информацијата, дали е точна, кој треба да реагира, како да се извести јавноста и како сведоштвата да стигнат до полицијата.</p>
+    </div>
+    <div class="grid three">
+      <div class="card red-card reveal"><div class="card-icon">⏱</div><h4>Изгубени први часови</h4><p>Најкритичниот период често се губи во паника, телефонски повици, непотврдени објави и бавна комуникација меѓу засегнатите страни.</p><ul><li>Нема јасна патека од пријава до јавна тревога.</li><li>Семејството не знае каде да објави и кому да се обрати.</li><li>Граѓаните не знаат дали информацијата е официјална.</li></ul></div>
+      <div class="card reveal d1"><div class="card-icon">🌀</div><h4>Информациски хаос</h4><p>Социјалните мрежи помагаат да се прошири информација, но без верификација можат да создадат конфузија, лажни траги и дополнителен ризик.</p><ul><li>Дуплирани и неточни постови.</li><li>Непроверени фотографии и описи.</li><li>Коментари што не стигнуваат до надлежните.</li></ul></div>
+      <div class="card reveal d2"><div class="card-icon">🔒</div><h4>Недостаток на контролирана верификација</h4><p>Јавната тревога мора да биде силна, но ретка и службено потврдена. Ако се користи без правила, јавноста се навикнува и престанува да реагира.</p><ul><li>Потребни се критериуми за активирање.</li><li>Потребен е audit trail за секоја одлука.</li><li>Потребна е правна и оперативна одговорност.</li></ul></div>
+    </div>
+    <div class="problem-map reveal d3">
+      <h3>Сегашен процес без централен систем</h3>
+      <p class="body-text" style="margin-top:10px;max-width:880px">Овој приказ покажува како случајот може да се движи кога нема официјален дигитален протокол. Времињата се индикативни и служат за објаснување на слабите точки, не како фиксна статистика.</p>
+      <div class="problem-flow" style="margin-top:26px">
+        <div class="problem-step"><div class="time">0h</div><h4>Исчезнување</h4><p>Семејството забележува дека лицето недостасува.</p></div>
+        <div class="problem-step"><div class="time">1–2h</div><h4>Паника</h4><p>Се бара преку познаници, телефон, населба.</p></div>
+        <div class="problem-step"><div class="time">3–5h</div><h4>Објави</h4><p>Се шират непотврдени информации на социјални мрежи.</p></div>
+        <div class="problem-step"><div class="time">6–12h</div><h4>Институции</h4><p>Се оформува официјална постапка и комуникација.</p></div>
+        <div class="problem-step"><div class="time">24h+</div><h4>Медиуми</h4><p>Јавноста дознава, но веќе е изгубено драгоцено време.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IS AFFECTED -->
+<section id="affected" class="chapter compact white">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">03</span><span class="bar"></span> Who Is Affected</div>
+    <h2 class="reveal">Кој е засегнат?</h2>
+    <p class="lead reveal d1">Проектот не е само техничка апликација. Тој влијае на семејства, полиција, општини, медиуми, телекоми, училишта, граѓани и целата јавна безбедносна инфраструктура.</p>
+    <div class="grid four" style="margin-top:42px">
+      <div class="card reveal"><div class="card-icon">👨‍👩‍👧</div><h4>Семејства</h4><p>Добиваат јасна постапка, побрза јавна реакција и официјален канал за комуникација.</p></div>
+      <div class="card reveal d1"><div class="card-icon">👮</div><h4>Полиција</h4><p>Добива структурирани податоци, приоритетизација, мапа на сведоштва и централен административен систем.</p></div>
+      <div class="card reveal d2"><div class="card-icon">👥</div><h4>Граѓани</h4><p>Добиваат проверени тревоги и едноставен начин да пријават информација без хаотични коментари.</p></div>
+      <div class="card reveal d3"><div class="card-icon">📺</div><h4>Медиуми и телекоми</h4><p>Добиваат официјален извор, стандарден формат и јасни правила за јавна дистрибуција.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution" class="chapter blue-soft">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">04</span><span class="bar"></span> The Solution</div>
+    <h2 class="reveal">Предложено решение: еден систем, еден протокол, една вистина.</h2>
+    <p class="lead reveal d1">Македонски Алерт создава официјална дигитална патека од прва пријава до јавна тревога, со јасна поделба на одговорностите: граѓанин пријавува, модератор проверува, полиција одобрува, системот дистрибуира, јавноста реагира.</p>
+    <div class="solution-diagram reveal d2">
+      <div class="diagram-node"><div class="badge red">Влез</div><h4>Пријава и докази</h4><p>Фотографија, опис, последна локација, време, контакт лице, дополнителни детали и првични документи.</p><div class="diagram-arrow">→</div></div>
+      <div class="diagram-node center"><div class="badge">Контрола</div><h3>Македонски Алерт</h3><p>Модерација, МВР верификација, случај, статуси, приоритет, карта, логови, дозволи и контролирана дистрибуција.</p><div class="diagram-arrow">→</div></div>
+      <div class="diagram-node"><div class="badge green">Излез</div><h4>Јавна тревога и одзив</h4><p>Push известувања, јавен профил на случај, сведоштва, медиумски канали, телеком broadcast и аналитика.</p></div>
+    </div>
+    <div class="grid three" style="margin-top:22px">
+      <div class="card reveal"><div class="card-icon">🧭</div><h4>Водечки принцип</h4><p>Системот мора да биде брз, но не неконтролиран. Секоја тревога мора да биде проверена, правно покриена и оперативно корисна.</p></div>
+      <div class="card reveal d1"><div class="card-icon">🧩</div><h4>Модуларен пристап</h4><p>Проектот се гради фазно: прво стабилен MVP и пилот, потоа институционална интеграција, потоа национален broadcast.</p></div>
+      <div class="card reveal d2"><div class="card-icon">📈</div><h4>Мерлив резултат</h4><p>Секој процес се мери: време до прием, време до проверка, време до тревога, број сведоштва, покриеност и resolved случаи.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS IT -->
+<section id="what" class="chapter white">
+  <div class="wide definition-layout">
+    <div>
+      <div class="chapter-label"><span class="num">05</span><span class="bar"></span> What Is It?</div>
+      <h2 class="reveal">Што точно е Македонски Алерт?</h2>
+      <p class="lead reveal d1">Тоа е национална платформа за управување со итни јавни тревоги поврзани со исчезнати деца и лица, изградена како комбинација од мобилна апликација, веб-портал, административен систем, API инфраструктура и протокол за државна верификација.</p>
+      <div class="definition-box reveal d2"><p>Најкратко: Македонски Алерт е дигитален мост меѓу граѓаните и институциите во момент кога времето е најважниот ресурс.</p></div>
+    </div>
+    <div class="scope-table reveal d3">
+      <div class="scope-row"><div class="label">Цел</div><div class="value">Да овозможи побрза, поточна и службено контролирана јавна реакција при исчезнати деца и лица.</div></div>
+      <div class="scope-row"><div class="label">Опсег</div><div class="value">Мобилни апликации, јавен веб-портал, административен панел, МВР верификација, пријави на сведоштва, нотификации, аналитика, логови и интеграции.</div></div>
+      <div class="scope-row"><div class="label">Не е</div><div class="value">Не е замена за полицијата, не е социјална мрежа, не е неконтролирана јавна база и не е канал каде било кој може самостојно да активира национална тревога.</div></div>
+      <div class="scope-row"><div class="label">Корисници</div><div class="value">Граѓани, семејства, модератори, МВР оператори, медиумски партнери, општини, телекоми и назначени институционални лица.</div></div>
+      <div class="scope-row"><div class="label">Функционалност</div><div class="value">Пријава, преглед, проверка, одобрување, јавна тревога, геонасочување, сведоштва, карта, статуси, затворање на случај и извештаи.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NEED -->
+<section id="whyneed" class="chapter soft">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">06</span><span class="bar"></span> Why Do We Need It?</div>
+    <h2 class="reveal">Зошто ни е потребен?</h2>
+    <p class="lead reveal d1">Затоа што секоја модерна држава треба да има официјален механизам за брзо мобилизирање на јавноста кога постои ризик за живот, безбедност или дете. Ова не е само апликација, туку јавна услуга и дел од национална отпорност.</p>
+    <div class="value-stack">
+      <div class="value-card reveal"><div class="num">01</div><h4>Јавна безбедност</h4><p>Побрза мобилизација на јавноста, подобро насочување на сведоштвата и помала зависност од случајно споделување на социјални мрежи.</p></div>
+      <div class="value-card reveal d1"><div class="num">02</div><h4>Институционална ефикасност</h4><p>Полицијата добива стандардизиран workflow, централен преглед, приоритетизација и документиран audit trail за секоја одлука.</p></div>
+      <div class="value-card reveal d2"><div class="num">03</div><h4>Доверба</h4><p>Граѓаните знаат дека тревогата е официјална, проверена и релевантна. Тоа ја намалува конфузијата и ја зголемува подготвеноста за реакција.</p></div>
+      <div class="value-card reveal d3"><div class="num">04</div><h4>Долгорочна вредност</h4><p>Еднаш изградената инфраструктура може да се прошири и за други безбедносни сценарија, со јасни правила и државна контрола.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="chapter white">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">07</span><span class="bar"></span> How It Works</div>
+    <h2 class="reveal">Детален workflow: од пријава до разрешување.</h2>
+    <p class="lead reveal d1">Процесот мора да биде доволно брз за итна реакција, но доволно контролиран за да спречи злоупотреба, лажни тревоги и нарушување на истрага.</p>
+    <div class="steps-layout">
+      <div class="steps-left reveal d1">
+        <div class="step-visual">
+          <div class="step-pill done"><div class="step-pill-num">01</div>Пријава</div>
+          <div class="step-pill done"><div class="step-pill-num">02</div>Автоматска проверка</div>
+          <div class="step-pill active"><div class="step-pill-num">03</div>Модерација</div>
+          <div class="step-pill"><div class="step-pill-num">04</div>МВР одлука</div>
+          <div class="step-pill"><div class="step-pill-num">05</div>Активирање</div>
+          <div class="step-pill"><div class="step-pill-num">06</div>Јавен одзив</div>
+          <div class="step-pill"><div class="step-pill-num">07</div>Карта и сведоштва</div>
+          <div class="step-pill"><div class="step-pill-num">08</div>Ажурирање</div>
+          <div class="step-pill"><div class="step-pill-num">09</div>Затворање</div>
+        </div>
+      </div>
+      <div class="steps-right">
+        <div class="step-block reveal"><div class="step-top"><div class="step-num-badge">01</div><div><h4>Пријавување од семејство, граѓанин или институција</h4><p>Пријавувачот внесува податоци: име, возраст, фотографија, опис, облека, последна позната локација, време на исчезнување, контакт лице и дополнителни документи. Формата мора да биде кратка за панични ситуации, но доволно структурирана за полицијата.</p></div></div><div class="step-note">Системот треба да има режим “итна пријава” со минимални задолжителни полиња и можност за дополнување подоцна.</div></div>
+        <div class="step-block reveal d1"><div class="step-top"><div class="step-num-badge">02</div><div><h4>Автоматска техничка проверка</h4><p>Пред човечки преглед, системот проверува дали има дуплирана пријава, недостасувачки полиња, сомнителни податоци, невалидни контакти, недозволен формат на фотографија и основни злоупотреби.</p></div></div></div>
+        <div class="step-block reveal d2"><div class="step-top"><div class="step-num-badge">03</div><div><h4>Модераторски преглед</h4><p>Назначен оперативен тим ја прегледува пријавата, контактира со пријавувачот ако е потребно, ги проверува основните информации и ја подготвува за службена одлука. Овој чекор го спречува системот да стане јавна табла без контрола.</p></div></div></div>
+        <div class="step-block reveal d3"><div class="step-top"><div class="step-num-badge">04</div><div><h4>МВР верификација и одлука</h4><p>Само овластено лице од МВР може да одобри јавна тревога. Во панелот се прикажуваат сите податоци, ризик, локација, предложен радиус и препорачани канали. Одлуката се логира со време, корисник и причина.</p></div></div><div class="step-note">Ова е критичната governance точка: јавната тревога не смее да биде активирана од граѓанин или приватен оператор.</div></div>
+        <div class="step-block reveal"><div class="step-top"><div class="step-num-badge">05</div><div><h4>Активирање на тревога</h4><p>Откако ќе се одобри, системот создава јавен профил на случај, испраќа push нотификации, активира геонасочување и подготвува медиумски пакет со фотографија, краток опис, последна локација и официјален контакт.</p></div></div></div>
+        <div class="step-block reveal d1"><div class="step-top"><div class="step-num-badge">06</div><div><h4>Граѓански одзив</h4><p>Граѓаните добиваат тревога и можат да пријават информација преку едноставна форма: “го видов”, “можна локација”, “фотографија”, “регистарска табличка”, “насока на движење”. Секое сведоштво оди во модерација пред да се прикаже како оперативен сигнал.</p></div></div></div>
+        <div class="step-block reveal d2"><div class="step-top"><div class="step-num-badge">07</div><div><h4>Оперативна карта и приоритетизација</h4><p>Сведоштвата се прикажуваат на карта за овластени оператори. Системот може да групира слични пријави, да означува confidence level и да помага во разбирање на движењето без да открива чувствителни податоци јавно.</p></div></div></div>
+        <div class="step-block reveal d3"><div class="step-top"><div class="step-num-badge">08</div><div><h4>Ажурирања и контрола на јавната комуникација</h4><p>Доколку има нови информации, МВР може да испрати службено ажурирање. Системот ги известува корисниците само со релевантни промени, за да се избегне замор од нотификации.</p></div></div></div>
+        <div class="step-block reveal"><div class="step-top"><div class="step-num-badge">09</div><div><h4>Затворање на случај и извештај</h4><p>Кога случајот е разрешен, тревогата се затвора, јавноста се известува, податоците се архивираат според правни правила, а системот генерира извештај: време на реакција, канали, сведоштва, исход и препораки.</p></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY FEATURES -->
+<section id="features" class="chapter soft">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">08</span><span class="bar"></span> Key Features</div>
+    <h2 class="reveal">Клучни функционалности.</h2>
+    <p class="lead reveal d1">Функционалностите се поделени на основни MVP функции, институционални функции и идни проширувања. Така проектот може да започне реално, а потоа да расте без да се препишува од нула.</p>
+    <div class="feature-matrix">
+      <div class="feature-card reveal"><h4><span>📱</span>Мобилна апликација</h4><p>iOS и Android апликација за примање тревоги, пријавување сведоштва, следење официјални случаи и безбедносни насоки.</p></div>
+      <div class="feature-card reveal d1"><h4><span>🧾</span>Пријавување случај</h4><p>Структурирана форма со фотографија, опис, локација, време, контакт и документи, со автоматска проверка на комплетност.</p></div>
+      <div class="feature-card reveal d2"><h4><span>🛡️</span>МВР панел</h4><p>Посебен интерфејс за овластени лица: верификација, одобрување, одбивање, барање дополнување и активирање тревога.</p></div>
+      <div class="feature-card reveal"><h4><span>🗺️</span>Оперативна карта</h4><p>Карта за активни случаи и сведоштва, видлива само за овластени оператори со јасни нивоа на пристап.</p></div>
+      <div class="feature-card reveal d1"><h4><span>🔔</span>Гео-нотификации</h4><p>Push известувања насочени по регион, општина или радиус, за да се известат најрелевантните граѓани.</p></div>
+      <div class="feature-card reveal d2"><h4><span>🔍</span>Сведоштва</h4><p>Граѓаните испраќаат информации, фотографии и локации. Системот ги групира и ги испраќа до модератори и МВР.</p></div>
+      <div class="feature-card reveal"><h4><span>📊</span>Аналитика</h4><p>Dashboard за време на реакција, број корисници, канали, сведоштва, покриеност, активни случаи и завршени случаи.</p></div>
+      <div class="feature-card reveal d1"><h4><span>🔐</span>Audit logs</h4><p>Секоја акција се бележи: кој прегледал, кој одобрил, кога е испратена тревога и кои промени се направени.</p></div>
+      <div class="feature-card reveal d2"><h4><span>♿</span>Пристапност</h4><p>Големи копчиња, јасен контраст, македонски и албански јазик, опција за гласовно читање и едноставни инструкции.</p></div>
+      <div class="feature-card reveal"><h4><span>📺</span>Медиумска интеграција</h4><p>Стандарден пакет за ТВ, радио, портали и билборди со официјални податоци и графички шаблон.</p><span class="future">Фаза 2</span></div>
+      <div class="feature-card reveal d1"><h4><span>💬</span>SMS / Cell Broadcast</h4><p>Интеграција со телекоми за масовни пораки и/или cell broadcast кога постои правна и техничка основа.</p><span class="future">Фаза 2</span></div>
+      <div class="feature-card reveal d2"><h4><span>🤖</span>AI triage support</h4><p>Помошна анализа за дуплирани сведоштва, слични локации и приоритет, но без автоматско носење полициски одлуки.</p><span class="future">Фаза 3</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- USER JOURNEYS -->
+<section id="journeys" class="chapter compact white">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">09</span><span class="bar"></span> User Journey</div>
+    <h2 class="reveal">Кориснички патеки.</h2>
+    <p class="lead reveal d1">За системот да биде успешен, секој тип корисник мора да има јасна, кратка и безбедна патека.</p>
+    <div class="grid three" style="margin-top:42px">
+      <div class="card reveal"><div class="badge red">Семејство</div><h4>Пријавување исчезнато лице</h4><ul><li>Отвора апликација или веб.</li><li>Внесува основни податоци и фотографија.</li><li>Добива референтен број.</li><li>Може да дополнува информации.</li><li>Не активира самостојно јавна тревога.</li></ul></div>
+      <div class="card reveal d1"><div class="badge">МВР оператор</div><h4>Одлука и контрола</h4><ul><li>Ги гледа сите пријави.</li><li>Проверува критериуми.</li><li>Одобрува или одбива јавна тревога.</li><li>Го избира радиусот и каналите.</li><li>Ги следи сведоштвата.</li></ul></div>
+      <div class="card reveal d2"><div class="badge green">Граѓанин</div><h4>Реакција на тревога</h4><ul><li>Добива нотификација.</li><li>Гледа само проверени информации.</li><li>Испраќа сведоштво.</li><li>Не гледа чувствителни детали.</li><li>Добива update кога е релевантно.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture" class="chapter soft">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">10</span><span class="bar"></span> System Architecture</div>
+    <h2 class="reveal">Системска архитектура.</h2>
+    <p class="lead reveal d1">Архитектурата треба да биде стабилна, безбедна, скалабилна и прилагодена за државна употреба. Најважно е да има јасна поделба помеѓу јавни функции, службени функции и интеграции.</p>
+    <div class="arch-wrap reveal d2">
+      <div class="arch-grid">
+        <div class="arch-col">
+          <div class="arch-title">Frontend / Кориснички канали</div>
+          <div class="arch-box"><h4>Mobile App</h4><p>iOS и Android апликација за тревоги, сведоштва и јавни информации.</p></div>
+          <div class="arch-box"><h4>Public Web Portal</h4><p>Јавна страница со активни официјални случаи и безбедносни инструкции.</p></div>
+          <div class="arch-box"><h4>Admin Dashboard</h4><p>Интерфејс за модератори, МВР оператори и овластени институции.</p></div>
+        </div>
+        <div class="arch-col">
+          <div class="arch-title">Backend / Централна логика</div>
+          <div class="arch-box darkbox"><h4>Case Management API</h4><p>Пријави, статуси, одобрувања, ажурирања, сведоштва и lifecycle на случај.</p></div>
+          <div class="arch-box darkbox"><h4>Verification & Governance Layer</h4><p>Улоги, дозволи, audit logs, двостепено одобрување и правила за активирање.</p></div>
+          <div class="arch-box darkbox"><h4>Notification Engine</h4><p>Push, email, SMS/cell broadcast во иднина, гео-наслови и rate limiting.</p></div>
+          <div class="arch-box darkbox"><h4>Analytics & Reporting</h4><p>KPI извештаи, operational dashboard, системски здравствени индикатори и SLA.</p></div>
+        </div>
+        <div class="arch-col">
+          <div class="arch-title">Data / Интеграции</div>
+          <div class="arch-box"><h4>Secure Database</h4><p>Шифрирани лични податоци, случаи, сведоштва, документи и логови.</p></div>
+          <div class="arch-box"><h4>File Storage</h4><p>Фотографии и документи со контролиран пристап и retention правила.</p></div>
+          <div class="arch-box"><h4>Maps & Geo Services</h4><p>Геокодирање, радиуси, координати и операциски приказ на карта.</p></div>
+          <div class="arch-box"><h4>External Partners</h4><p>МВР, медиуми, телекоми, општини, билборди и други државни системи.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid three" style="margin-top:22px">
+      <div class="card reveal"><div class="card-icon">🔐</div><h4>Безбедносен слој</h4><p>Role-based access control, multi-factor authentication за службени лица, шифрирање, WAF, rate limiting и целосно логирање.</p></div>
+      <div class="card reveal d1"><div class="card-icon">🧱</div><h4>Модуларност</h4><p>Секој канал е посебен модул. Ако SMS интеграцијата дојде подоцна, основниот систем продолжува да работи без промена на core логиката.</p></div>
+      <div class="card reveal d2"><div class="card-icon">☁️</div><h4>Инфраструктура</h4><p>Cloud или државен data center, со production, staging, backups, monitoring и disaster recovery план.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA GOVERNANCE -->
+<section id="governance" class="chapter compact white">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">11</span><span class="bar"></span> Governance, Privacy & Legal</div>
+    <h2 class="reveal">Управување, приватност и правна рамка.</h2>
+    <p class="lead reveal d1">Ова е област што мора да се дефинира пред продукциско пуштање. Техничкиот систем може да биде подготвен, но без правни правила не смее да се активира национална јавна тревога.</p>
+    <div class="grid three" style="margin-top:42px">
+      <div class="card reveal"><div class="card-icon">⚖️</div><h4>Критериуми за тревога</h4><p>Правила кога случај може да стане јавна тревога: ризик, возраст, околности, службена пријава, согласности, безбедност на истрага и одлука од овластено лице.</p></div>
+      <div class="card reveal d1"><div class="card-icon">🧑‍⚖️</div><h4>Одговорност</h4><p>Да се дефинира кој одобрува, кој објавува, кој ажурира, кој затвора случај и кој има пристап до чувствителни податоци.</p></div>
+      <div class="card reveal d2"><div class="card-icon">🗄️</div><h4>Retention policy</h4><p>Колку долго се чуваат пријавите, фотографиите, сведоштвата и логовите; кога се архивираат; кога се анонимизираат или бришат.</p></div>
+      <div class="card reveal"><div class="card-icon">🔎</div><h4>Audit trail</h4><p>Секој клик со влијание врз случајот мора да биде запис: корисник, време, акција, IP/уред и причина.</p></div>
+      <div class="card reveal d1"><div class="card-icon">🧒</div><h4>Заштита на малолетници</h4><p>Јавната информација мора да биде минимална и корисна: без чувствителни детали што можат да наштетат на детето, семејството или истрагата.</p></div>
+      <div class="card reveal d2"><div class="card-icon">🤝</div><h4>Меморандуми</h4><p>Договори со МВР, медиуми, телекоми, општини и други партнери за процедура, SLA, контакт точки и одговорност.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPLEMENTATION -->
+<section id="implementation" class="chapter soft">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">12</span><span class="bar"></span> Implementation</div>
+    <h2 class="reveal">План за имплементација.</h2>
+    <p class="lead reveal d1">Проектот треба да се реализира фазно. Така се намалува ризикот, владата добива видлив напредок, а секоја фаза може да се тестира пред да се премине на следната.</p>
+    <div class="phase-roadmap">
+      <div class="phase reveal"><div class="phase-index"><div class="phase-num">00</div><div class="phase-time">2–4 недели</div></div><div class="phase-content"><h4>Discovery, правна анализа и детална спецификација</h4><p>Целта е да се утврдат точните процеси, институционални улоги, правни ограничувања, минимални податоци, критериуми за тревога и технички интеграции.</p><div class="phase-lists"><div class="mini-list"><b>Deliverables</b><ul><li>Functional specification</li><li>Process map</li><li>Legal checklist</li><li>Stakeholder matrix</li></ul></div><div class="mini-list"><b>Acceptance criteria</b><ul><li>Одобрени критериуми</li><li>Одобрени улоги</li><li>Одобрен MVP scope</li><li>Потпишан phase plan</li></ul></div></div></div></div>
+      <div class="phase reveal d1"><div class="phase-index"><div class="phase-num">01</div><div class="phase-time">8–12 недели</div></div><div class="phase-content"><h4>MVP: апликација, веб, пријави и основен admin</h4><p>Се гради првата функционална верзија со регистрација, пријава, јавен случај, push известувања, модераторски панел и основна карта.</p><div class="phase-lists"><div class="mini-list"><b>Deliverables</b><ul><li>Mobile app beta</li><li>Public web portal</li><li>Admin dashboard</li><li>Basic notification engine</li></ul></div><div class="mini-list"><b>Acceptance criteria</b><ul><li>Пријава за помалку од 2 минути</li><li>Случај видлив во admin</li><li>Тест push нотификација</li><li>Основни логови</li></ul></div></div></div></div>
+      <div class="phase reveal d2"><div class="phase-index"><div class="phase-num">02</div><div class="phase-time">6–10 недели</div></div><div class="phase-content"><h4>МВР верификација, улоги и безбедносен слој</h4><p>Се додава службена верификација, RBAC, audit logs, MFA за службени лица, одобрување/одбивање тревоги, шаблони за јавна комуникација и извештаи.</p><div class="phase-lists"><div class="mini-list"><b>Deliverables</b><ul><li>MVR operator role</li><li>Approval workflow</li><li>Audit trail</li><li>Security hardening</li></ul></div><div class="mini-list"><b>Acceptance criteria</b><ul><li>Ниту една тревога без МВР</li><li>Секоја одлука логирана</li><li>MFA за службени профили</li><li>Security тестови</li></ul></div></div></div></div>
+      <div class="phase reveal d3"><div class="phase-index"><div class="phase-num">03</div><div class="phase-time">8–12 недели</div></div><div class="phase-content"><h4>Пилот во избрани региони</h4><p>Системот се тестира во контролирани услови со симулации, ограничен регион, назначени оператори, техничка поддршка и мерење на реакцијата.</p><div class="phase-lists"><div class="mini-list"><b>Deliverables</b><ul><li>Pilot operations</li><li>Training sessions</li><li>Incident simulation</li><li>Pilot report</li></ul></div><div class="mini-list"><b>Acceptance criteria</b><ul><li>Успешна симулација</li><li>Време до тревога измерено</li><li>Feedback од оператори</li><li>План за подобрување</li></ul></div></div></div></div>
+      <div class="phase reveal"><div class="phase-index"><div class="phase-num">04</div><div class="phase-time">3–6 месеци</div></div><div class="phase-content"><h4>Национално пуштање и партнерски канали</h4><p>По пилотот, системот се проширува национално. Се додаваат медиумски шаблони, телеком интеграции каде што е возможно, официјални канали и dashboard за национално следење.</p><div class="phase-lists"><div class="mini-list"><b>Deliverables</b><ul><li>National rollout</li><li>Partner onboarding</li><li>Broadcast procedures</li><li>Public campaign</li></ul></div><div class="mini-list"><b>Acceptance criteria</b><ul><li>Покриени сите региони</li><li>24/7 оперативен процес</li><li>SLA со партнери</li><li>Јавна промоција</li></ul></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section id="requirements" class="chapter compact white">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">13</span><span class="bar"></span> Requirements</div>
+    <h2 class="reveal">Што е потребно за проектот?</h2>
+    <p class="lead reveal d1">Оваа секција ги дели потребите на технички, правни, оперативни и партнерски. Така секој stakeholder знае што треба да обезбеди.</p>
+    <div class="req-grid">
+      <div class="req-card reveal"><header><h4>Технички барања</h4></header><div class="req-body"><div class="req-item"><b>Инфраструктура</b><span>Cloud hosting или државен data center, production/staging околини, backup и monitoring.</span></div><div class="req-item"><b>APIs</b><span>Notification APIs, maps/geocoding, SMS/cell broadcast integration, media distribution APIs.</span></div><div class="req-item"><b>Безбедност</b><span>MFA, RBAC, шифрирање, WAF, penetration testing, audit logs и incident response.</span></div><div class="req-item"><b>Уреди</b><span>Тест iOS/Android уреди, операторски компјутери и сигурен интернет за контролен центар.</span></div></div></div>
+      <div class="req-card reveal d1"><header><h4>Правни и институционални барања</h4></header><div class="req-body"><div class="req-item"><b>Критериуми</b><span>Официјални правила кога се активира јавна тревога и кој има право да ја активира.</span></div><div class="req-item"><b>Согласности</b><span>Правила за обработка на лични податоци, особено за малолетници и чувствителни случаи.</span></div><div class="req-item"><b>Меморандуми</b><span>Договори со МВР, медиуми, телекоми, општини и други партнери.</span></div><div class="req-item"><b>Архивирање</b><span>Retention policy, бришење, анонимизација и пристап до историски случаи.</span></div></div></div>
+      <div class="req-card reveal d2"><header><h4>Оперативни барања</h4></header><div class="req-body"><div class="req-item"><b>Тим</b><span>Project manager, product owner, developers, designer, QA, DevOps, security consultant и legal advisor.</span></div><div class="req-item"><b>24/7 процес</b><span>Јасна дежурна линија, escalation procedure и замени за критични улоги.</span></div><div class="req-item"><b>Обука</b><span>Training за МВР оператори, модератори, медиумски контакти и општински координатори.</span></div><div class="req-item"><b>Поддршка</b><span>Helpdesk, bug tracking, incident response и редовно одржување.</span></div></div></div>
+      <div class="req-card reveal d3"><header><h4>Комуникациски барања</h4></header><div class="req-body"><div class="req-item"><b>Брендинг</b><span>Официјално име, лого, визуелен систем, јазични верзии и шаблони за тревога.</span></div><div class="req-item"><b>Јавна кампања</b><span>Едукативни видеа, социјални објави, медиумски гостувања, училиштa и општини.</span></div><div class="req-item"><b>FAQ</b><span>Што е тревога, кога се активира, како се пријавува сведоштво и што не треба да прават граѓаните.</span></div><div class="req-item"><b>Кризни пораки</b><span>Подготвени шаблони за активна тревога, ажурирање и затворен случај.</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR SIDE / CLIENT SIDE -->
+<section id="sides" class="chapter soft">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">14</span><span class="bar"></span> Responsibilities</div>
+    <h2 class="reveal">Што треба од наша страна и што треба од клиентот/партнерот?</h2>
+    <p class="lead reveal d1">Проектот ќе успее само ако техничката страна и институционалната страна работат како еден тим. Подолу е јасна поделба на одговорности.</p>
+    <div class="side-by-side">
+      <div class="responsibility reveal">
+        <h3>Од наша страна</h3>
+        <div class="res-line"><div class="res-icon">👨‍💻</div><div><b>Развој и техничка реализација</b><span>Frontend, backend, база, admin, апликација, API, инфраструктура, мониторинг и deployment.</span></div></div>
+        <div class="res-line"><div class="res-icon">🎨</div><div><b>UX/UI и брендинг</b><span>Јасен интерфејс за панични ситуации, пристапност, визуелен систем и официјални шаблони.</span></div></div>
+        <div class="res-line"><div class="res-icon">🧪</div><div><b>Тестирање</b><span>QA, security тестови, load тестови, симулации на тревога и pilot feedback.</span></div></div>
+        <div class="res-line"><div class="res-icon">📋</div><div><b>Проектен менаџмент</b><span>Roadmap, weekly status, ризици, документација, sprint planning и stakeholder coordination.</span></div></div>
+        <div class="res-line"><div class="res-icon">🔧</div><div><b>Одржување</b><span>Bug fixes, monitoring, backups, updates, support и технички подобрувања по пуштање.</span></div></div>
+      </div>
+      <div class="responsibility dark-r reveal d1">
+        <h3>Од владата / клиентот / партнерот</h3>
+        <div class="res-line"><div class="res-icon">🏛️</div><div><b>Официјални одлуки</b><span>Кој е носител на проектот, кој одобрува тревоги и кои институции се вклучени.</span></div></div>
+        <div class="res-line"><div class="res-icon">⚖️</div><div><b>Правна рамка</b><span>Критериуми за тревога, правила за лични податоци, одговорност и јавна комуникација.</span></div></div>
+        <div class="res-line"><div class="res-icon">🔑</div><div><b>Пристапи и интеграции</b><span>Контакти со МВР, телекоми, медиуми, општини, државни системи и технички лица.</span></div></div>
+        <div class="res-line"><div class="res-icon">✅</div><div><b>Брз feedback</b><span>Одобрување на дизајн, текстови, процеси, тест сценарија и pilot резултати.</span></div></div>
+        <div class="res-line"><div class="res-icon">📣</div><div><b>Јавна промоција</b><span>Официјална кампања за преземање на апликацијата и објаснување како граѓаните да реагираат.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" class="chapter compact white">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">15</span><span class="bar"></span> Timeline</div>
+    <h2 class="reveal">Предлог временска рамка.</h2>
+    <p class="lead reveal d1">Временската рамка е индикативна и треба да се финализира по discovery фазата. Најважно е да не се оди директно на национално пуштање без контролирана пилот фаза.</p>
+    <div class="timeline-board">
+      <div class="timeline-card reveal"><div class="duration">Месец 1</div><h4>Discovery и спецификација</h4><p>Процеси, правни правила, stakeholders, MVP scope, техничка архитектура и детална понуда.</p></div>
+      <div class="timeline-card reveal d1"><div class="duration">Месец 2–4</div><h4>MVP развој</h4><p>Апликација, веб, admin, пријави, нотификации, основен workflow и тестирање.</p></div>
+      <div class="timeline-card reveal d2"><div class="duration">Месец 5–6</div><h4>МВР workflow и pilot</h4><p>Верификација, безбедност, обука, симулации, pilot регион и оптимизација.</p></div>
+      <div class="timeline-card reveal d3"><div class="duration">Месец 7+</div><h4>Национално ширење</h4><p>Медиуми, телекоми, јавна кампања, регионална покриеност и континуирана поддршка.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET -->
+<section id="budget" class="chapter soft">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">16</span><span class="bar"></span> Budget</div>
+    <h2 class="reveal">Буџетска структура.</h2>
+    <p class="lead reveal d1">Точниот буџет зависи од конечниот scope, дали инфраструктурата ќе биде cloud или државен data center, кои интеграции ќе бидат задолжителни и колкава ќе биде националната кампања. Подолу е структура за владина проценка и планирање.</p>
+    <table class="budget-table reveal d2">
+      <thead><tr><th>Категорија</th><th>Што вклучува</th><th>Проценка / начин на планирање</th></tr></thead>
+      <tbody>
+        <tr><td>Discovery и спецификација</td><td>Работилници, процеси, правна анализа, техничка архитектура, MVP scope, проектен план.</td><td>Фиксна фаза пред развој. Препорачливо: 2–4 недели.</td></tr>
+        <tr><td>Развој на MVP</td><td>Mobile app, public web, admin dashboard, backend, база, нотификации, basic reporting.</td><td>Најголем дел од првата инвестиција. Зависи од бројот на функции и платформи.</td></tr>
+        <tr><td>Безбедност и compliance</td><td>MFA, RBAC, audit logs, penetration testing, privacy review, incident response plan.</td><td>Не треба да се третира како optional, бидејќи системот обработува чувствителни податоци.</td></tr>
+        <tr><td>Инфраструктура</td><td>Hosting, storage, backups, monitoring, domains, email/SMS gateways, maps APIs.</td><td>Месечен и годишен трошок. Се зголемува со национална употреба и медиумски интеграции.</td></tr>
+        <tr><td>Пилот и обука</td><td>Training, симулации, техничка поддршка, документација, feedback циклуси.</td><td>Критично за безбедно пуштање. Треба да има посебен буџет.</td></tr>
+        <tr><td>Медиуми и телеком интеграции</td><td>SMS/cell broadcast, ТВ/радио процедури, билборди, портали, официјални social templates.</td><td>Фаза 2. Буџетот зависи од партнерски договори и правна рамка.</td></tr>
+        <tr><td>Маркетинг и јавна едукација</td><td>Кампања за преземање апликација, објаснувачки видеа, училишта, општини, медиуми.</td><td>Потребно за adoption. Без јавна кампања, системот нема доволна маса на корисници.</td></tr>
+        <tr><td>Одржување</td><td>Support, bug fixes, monitoring, security updates, backups, reporting, нови функции.</td><td>Месечен retainer или годишен договор за поддршка.</td></tr>
+      </tbody>
+    </table>
+    <p class="small-note" style="margin-top:18px">Напомена: Бројките треба да се дефинираат по discovery фазата. За владин документ е подобро прво да се одобри scope, па потоа да се достави финална финансиска понуда.</p>
+  </div>
+</section>
+
+<!-- RISKS -->
+<section id="risks" class="chapter white">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">17</span><span class="bar"></span> Risks & Challenges</div>
+    <h2 class="reveal">Ризици и план за намалување.</h2>
+    <p class="lead reveal d1">Кај систем за јавна безбедност, ризиците не смеат да се кријат. Треба да се прикажат отворено и да се предложи конкретна мерка за секој ризик.</p>
+    <div class="risk-list">
+      <div class="risk-row reveal"><div class="risk-cell"><b>Лажни или злонамерни пријави</b><span>Корисници може да внесат лажна пријава или да злоупотребат туѓи фотографии.</span></div><div class="risk-cell"><span class="risk-level risk-high">Висок</span></div><div class="risk-cell"><b>Mitigation</b><span>Автоматски проверки, модерација, МВР верификација, блокирање профили, логови и правни последици за злоупотреба.</span></div></div>
+      <div class="risk-row reveal d1"><div class="risk-cell"><b>Преголем број тревоги</b><span>Ако тревогите се користат пречесто, јавноста може да стане десензитизирана.</span></div><div class="risk-cell"><span class="risk-level risk-medium">Среден</span></div><div class="risk-cell"><b>Mitigation</b><span>Јасни критериуми, регионално таргетирање, приоритети и ограничување само на најсериозни случаи.</span></div></div>
+      <div class="risk-row reveal d2"><div class="risk-cell"><b>Правни ограничувања за лични податоци</b><span>Се обработуваат чувствителни податоци и фотографии, особено за деца.</span></div><div class="risk-cell"><span class="risk-level risk-high">Висок</span></div><div class="risk-cell"><b>Mitigation</b><span>Privacy-by-design, минимални јавни податоци, retention policy, legal review и јасна согласност каде што е потребна.</span></div></div>
+      <div class="risk-row reveal d3"><div class="risk-cell"><b>Технички пад при активна тревога</b><span>Голем број корисници може да го отвори системот истовремено.</span></div><div class="risk-cell"><span class="risk-level risk-medium">Среден</span></div><div class="risk-cell"><b>Mitigation</b><span>Cloud scaling, CDN, monitoring, load testing, fallback страници и incident response процедура.</span></div></div>
+      <div class="risk-row reveal"><div class="risk-cell"><b>Недоволна јавна adoption стапка</b><span>Ако граѓаните не ја инсталираат апликацијата, reach е ограничен.</span></div><div class="risk-cell"><span class="risk-level risk-medium">Среден</span></div><div class="risk-cell"><b>Mitigation</b><span>Јавна кампања, партнерства со училишта/општини, QR кодови, медиумска поддршка и phase 2 broadcast канали.</span></div></div>
+      <div class="risk-row reveal d1"><div class="risk-cell"><b>Институционално доцнење</b><span>Одлуки, потписи, интеграции и stakeholder coordination може да го забават проектот.</span></div><div class="risk-cell"><span class="risk-level risk-medium">Среден</span></div><div class="risk-cell"><b>Mitigation</b><span>Steering committee, неделен status, decision log, јасни deadlines и едно лице за одобрување од секоја институција.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPECTED RESULTS -->
+<section id="results" class="chapter dark">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">18</span><span class="bar"></span> Expected Results & KPIs</div>
+    <h2 class="reveal">Очекувани резултати и KPI метрики.</h2>
+    <p class="lead reveal d1">Успехот не треба да се мери само со број на преземања. Треба да се мери со брзина, доверба, покриеност, квалитет на сведоштва и оперативна ефикасност.</p>
+    <div class="kpi-grid">
+      <div class="kpi reveal"><div class="kpi-num">≤15m</div><h4>Време до прв преглед</h4><p>Колку брзо модератор или оператор ја прегледува новата пријава.</p></div>
+      <div class="kpi reveal d1"><div class="kpi-num">≤30m</div><h4>Време до одлука</h4><p>Просечно време од комплетна пријава до МВР одлука за активирање или одбивање.</p></div>
+      <div class="kpi reveal d2"><div class="kpi-num">70%+</div><h4>Регионална покриеност</h4><p>Процент на целна популација во pilot регион што може да добие тревога преку апликација или партнерски канал.</p></div>
+      <div class="kpi reveal d3"><div class="kpi-num">99.5%</div><h4>Системска достапност</h4><p>Production uptime цел за основната платформа, со monitoring и брза интервенција.</p></div>
+    </div>
+    <div class="grid three" style="margin-top:24px">
+      <div class="card reveal"><div class="card-icon">📈</div><h4>Бизнис / јавна вредност</h4><p>Подобра државна услуга, модернизација на јавната безбедност и јасна комуникација со граѓаните.</p></div>
+      <div class="card reveal d1"><div class="card-icon">👥</div><h4>Кориснички impact</h4><p>Граѓаните добиваат конкретен начин да помогнат, без да шират непроверени информации.</p></div>
+      <div class="card reveal d2"><div class="card-icon">🏛️</div><h4>Институционален impact</h4><p>МВР добива централен систем за управување со јавни тревоги, извештаи и подобра координација.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE VISION -->
+<section id="future" class="chapter blue-soft">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">19</span><span class="bar"></span> Scalability & Future Vision</div>
+    <h2 class="reveal">Скалабилност и долгорочна визија.</h2>
+    <p class="lead reveal d1">По успешен pilot и национално пуштање, Македонски Алерт може да стане основа за поширока јавна alert инфраструктура, со внимателно дефинирани категории и институционален надзор.</p>
+    <div class="grid three" style="margin-top:42px">
+      <div class="card reveal"><div class="badge">Фаза 2</div><h4>Национална медиумска мрежа</h4><p>ТВ, радио, портали, дигитални билборди, официјални social канали и телеком известувања според договорени правила.</p></div>
+      <div class="card reveal d1"><div class="badge">Фаза 3</div><h4>Регионална соработка</h4><p>Прекугранични случаи, соработка со соседни држави, размена на информации и преведени тревоги кога е потребно.</p></div>
+      <div class="card reveal d2"><div class="badge">Фаза 4</div><h4>Други јавни тревоги</h4><p>Само ако се одобри правно: природни катастрофи, опасни ситуации, евакуации или други јавни безбедносни известувања.</p></div>
+    </div>
+    <div class="problem-map reveal d3" style="background:#fff">
+      <h3>Едноставен тек за паметење</h3>
+      <p class="lead" style="font-size:20px;margin-top:14px;max-width:none"><strong>Проблем → Решение → Вредност → Функционалност → Технологија → Имплементација → Ресурси → Временска рамка → Буџет → Иднина</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="chapter compact white">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">20</span><span class="bar"></span> Frequently Asked Questions</div>
+    <h2 class="reveal">Најчести прашања.</h2>
+    <div class="faq-wrap reveal d1">
+      <details open><summary>Дали ова го заменува МВР?</summary><p>Не. Системот е технолошка инфраструктура што ја забрзува комуникацијата. МВР останува официјален носител на одлука за јавна тревога.</p></details>
+      <details><summary>Дали секое исчезнато лице ќе добие јавна тревога?</summary><p>Не мора. Потребни се јасни критериуми. Преголемо користење на тревоги може да ја намали реакцијата на јавноста.</p></details>
+      <details><summary>Дали граѓаните можат да активираат тревога?</summary><p>Не. Граѓаните можат да пријават случај или сведоштво. Јавна тревога активира само овластено службено лице.</p></details>
+      <details><summary>Како се спречуваат лажни пријави?</summary><p>Со автоматски проверки, модерација, верификација, логирање, блокирање профили и правна одговорност за злоупотреба.</p></details>
+      <details><summary>Дали системот ќе работи без SMS?</summary><p>Да. Првата фаза може да работи со мобилна апликација, веб и push нотификации. SMS/cell broadcast е идно проширување.</p></details>
+      <details><summary>Што ако нема доволно корисници во апликацијата?</summary><p>Затоа е потребна јавна кампања и фаза 2 со медиуми и телекоми. Апликацијата е почетна инфраструктура, не единствениот канал.</p></details>
+      <details><summary>Како се штити приватноста?</summary><p>Јавно се прикажуваат само минимални информации потребни за помош. Чувствителни податоци се достапни само за овластени лица.</p></details>
+      <details><summary>Што е најважниот следен чекор?</summary><p>Формирање работна група и discovery фаза за процеси, правна рамка, МВР улоги, MVP scope и пилот регион.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="references" class="chapter dark compact">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">21</span><span class="bar"></span> International References</div>
+    <h2 class="reveal">Меѓународни референци за моделот.</h2>
+    <p class="lead reveal d1">Проектот е инспириран од докажани јавни alert системи. Овие извори не се директен македонски модел, но покажуваат како јавните тревоги се користат во други држави.</p>
+    <div class="ref-grid">
+      <div class="ref-card reveal"><h4>U.S. AMBER Alert</h4><p>Официјален систем за мобилизирање на јавноста при сериозни случаи на исчезнати или киднапирани деца.</p><a href="https://amberalert.ojp.gov/" target="_blank" rel="noopener">amberalert.ojp.gov</a></div>
+      <div class="ref-card reveal d1"><h4>NCMEC AMBER Alert</h4><p>Објаснува дека AMBER тревогите се за најсериозни случаи и се пренесуваат преку ТВ, радио, патни знаци, мобилни уреди и други канали.</p><a href="https://www.missingkids.org/gethelpnow/amber" target="_blank" rel="noopener">missingkids.org/gethelpnow/amber</a></div>
+      <div class="ref-card reveal d2"><h4>FCC WEA / EAS</h4><p>Wireless Emergency Alerts и Emergency Alert System покажуваат како јавните пораки можат да стигнат до мобилни уреди, телевизија и радио.</p><a href="https://www.fcc.gov/consumers/guides/wireless-emergency-alerts" target="_blank" rel="noopener">fcc.gov/wireless-emergency-alerts</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section id="conclusion" class="chapter dark">
+  <div class="wide">
+    <div class="chapter-label"><span class="num">22</span><span class="bar"></span> Conclusion & Next Steps</div>
+    <h2 class="reveal">Македонски Алерт треба да се движи напред затоа што решава реален јавен проблем со конкретна, мерлива и фазна инфраструктура.</h2>
+    <p class="lead reveal d1">Проектот не бара сè да биде совршено од првиот ден. Бара правилен почеток: јасен протокол, институционално одобрување, безбеден MVP, контролиран pilot и постепено национално проширување.</p>
+    <div class="grid three" style="margin-top:42px">
+      <div class="card reveal"><div class="card-icon">1</div><h4>Формирање работна група</h4><p>МВР, релевантни институции, технички тим, правен советник и проектен координатор.</p></div>
+      <div class="card reveal d1"><div class="card-icon">2</div><h4>Discovery и спецификација</h4><p>Детален процес, scope, критериуми, кориснички улоги, интеграции, буџет и временска рамка.</p></div>
+      <div class="card reveal d2"><div class="card-icon">3</div><h4>MVP и pilot</h4><p>Изградба на првата верзија, тестирање со симулации и пуштање во избран регион пред национален rollout.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="chapter compact dark">
+  <div class="wide contact-layout">
+    <div>
+      <div class="chapter-label"><span class="num">23</span><span class="bar"></span> Contact</div>
+      <h2 class="reveal">Контакт за следни чекори.</h2>
+      <p class="lead reveal d1">За презентација, состанок, дополнителна документација или техничка дискусија, користете ја формата. Податоците се запишуваат во контакт база и се испраќа email известување.</p>
+      <div class="contact-card reveal d2" style="margin-top:34px">
+        <div class="contact-row"><div class="ci">✉</div><div><b>Email</b><a href="mailto:trajkovskibojan11@gmail.com">trajkovskibojan11@gmail.com</a></div></div>
+        <div class="contact-row"><div class="ci">☎</div><div><b>WhatsApp</b><a href="https://wa.me/38976275375" target="_blank" rel="noopener">+389 76 275 375</a></div></div>
+        <div class="contact-row"><div class="ci">in</div><div><b>LinkedIn</b><a href="https://www.linkedin.com/in/bojan-trajkovski-bab00b218/" target="_blank" rel="noopener">Bojan Trajkovski</a></div></div>
+      </div>
+    </div>
+    <form class="contact-form reveal d3" id="contactForm">
+      <div class="form-grid">
+        <div class="field"><label for="name">Име и презиме</label><input id="name" name="name" placeholder="Вашето име" required></div>
+        <div class="field"><label for="org">Институција / Организација</label><input id="org" name="org" placeholder="Пр. Влада, МВР, општина"></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="name@example.com" required></div>
+        <div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" placeholder="+389 ..."></div>
+        <div class="field"><label for="topic">Тема</label><select id="topic" name="topic"><option>Барам состанок</option><option>Барам детална понуда</option><option>Барам техничка дискусија</option><option>Партнерство / Интеграција</option></select></div>
+        <div class="field full"><label for="message">Порака</label><textarea id="message" name="message" placeholder="Напишете кратко што ви треба..."></textarea></div>
+      </div>
+      <button class="primary-btn" type="submit" style="width:100%;justify-content:center;margin-top:6px">Испрати контакт</button>
+      <p class="form-help">Со кликање, податоците ќе се запишат во Google Sheet контакт база и ќе се испрати email известување до trajkovskibojan11@gmail.com.</p>
+      <div class="form-status" id="contactFormStatus" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<button class="primary-btn float-contact" onclick="openContact()">Контакт / Состанок</button>
+
+<!-- CONTACT MODAL -->
+<div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div><h3 id="modalTitle">Контактирај ме</h3><p class="small-note" style="margin-top:6px">Формата ги запишува податоците во контакт база и испраќа email известување.</p></div>
+      <button class="close-modal" onclick="closeContact()" aria-label="Затвори">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="modalContactForm">
+        <div class="form-grid">
+          <div class="field"><label for="mname">Име и презиме</label><input id="mname" placeholder="Вашето име" required></div>
+          <div class="field"><label for="morg">Институција</label><input id="morg" placeholder="Институција / организација"></div>
+          <div class="field"><label for="memail">Email</label><input id="memail" type="email" placeholder="name@example.com" required></div>
+          <div class="field"><label for="mphone">Телефон</label><input id="mphone" type="tel" placeholder="+389 ..."></div>
+          <div class="field"><label for="mtopic">Тема</label><select id="mtopic"><option>Состанок за Македонски Алерт</option><option>Детална понуда</option><option>Техничка презентација</option><option>Институционална соработка</option></select></div>
+          <div class="field full"><label for="mmessage">Порака</label><textarea id="mmessage" placeholder="Напишете кратка порака..."></textarea></div>
+        </div>
+        <button class="primary-btn" type="submit" style="width:100%;justify-content:center">Испрати контакт</button>
+        <div class="form-status" id="modalContactFormStatus" aria-live="polite"></div>
+        <div class="grid three" style="margin-top:16px">
+
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+const prog = document.getElementById('prog');
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  const denom = document.body.scrollHeight - window.innerHeight;
+  const pct = denom > 0 ? (window.scrollY / denom) * 100 : 0;
+  prog.style.width = pct + '%';
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+setTimeout(() => document.querySelectorAll('#cover .reveal').forEach(el => el.classList.add('visible')), 180);
+
+const menuBtn = document.getElementById('menuBtn');
+const navChapters = document.getElementById('navChapters');
+menuBtn.addEventListener('click', () => navChapters.classList.toggle('open'));
+document.querySelectorAll('.nav-chapters a').forEach(a => a.addEventListener('click', () => navChapters.classList.remove('open')));
+
+const pills = document.querySelectorAll('.step-pill');
+const blocks = document.querySelectorAll('.step-block');
+blocks.forEach((b, i) => {
+  const stepObserver = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) {
+      pills.forEach(p => p.classList.remove('active'));
+      if (pills[i]) pills[i].classList.add('active');
+    }
+  }, { threshold: 0.56 });
+  stepObserver.observe(b);
+});
+
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby3SW2mQ8MJf2CgDExyRzGBtuCdZK4QOGhX9BiyHbNtcmECCUnYPPAg8K6P8THOBO03XQ/exec';
+
+function openContact(){ document.getElementById('contactModal').classList.add('open'); }
+function closeContact(){ document.getElementById('contactModal').classList.remove('open'); }
+document.getElementById('contactModal').addEventListener('click', (e) => { if(e.target.id === 'contactModal') closeContact(); });
+document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeContact(); });
+
+function setFormStatus(statusEl, message, isError){
+  if(!statusEl) return;
+  statusEl.textContent = message;
+  statusEl.classList.add('show');
+  statusEl.classList.toggle('error', Boolean(isError));
+}
+
+function buildSubmissionMessage(topic, message){
+  return 'Тема: ' + (topic || '') + '\n\n' + 'Порака:\n' + (message || '');
+}
+
+async function submitContact(data, form, statusEl){
+  const submitButton = form.querySelector('button[type="submit"]');
+  const originalText = submitButton ? submitButton.textContent : '';
+
+  try {
+    if(submitButton){
+      submitButton.disabled = true;
+      submitButton.textContent = 'Се испраќа...';
+    }
+    setFormStatus(statusEl, 'Се испраќа контактот...', false);
+
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data)
+    });
+
+    form.reset();
+    setFormStatus(statusEl, 'Контактот е успешно испратен. Податоците се запишани во базата и испратено е email известување.', false);
+  } catch (error) {
+    setFormStatus(statusEl, 'Настана проблем при испраќање. Обидете се повторно или контактирајте директно преку email.', true);
+  } finally {
+    if(submitButton){
+      submitButton.disabled = false;
+      submitButton.textContent = originalText;
+    }
+  }
+}
+
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const data = {
+    name: document.getElementById('name').value,
+    email: document.getElementById('email').value,
+    phone: document.getElementById('phone').value,
+    organization: document.getElementById('org').value,
+    message: buildSubmissionMessage(document.getElementById('topic').value, document.getElementById('message').value)
+  };
+  submitContact(data, this, document.getElementById('contactFormStatus'));
+});
+
+document.getElementById('modalContactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const data = {
+    name: document.getElementById('mname').value,
+    email: document.getElementById('memail').value,
+    phone: document.getElementById('mphone').value,
+    organization: document.getElementById('morg').value,
+    message: buildSubmissionMessage(document.getElementById('mtopic').value, document.getElementById('mmessage').value)
+  };
+  submitContact(data, this, document.getElementById('modalContactFormStatus')).then(() => {
+    setTimeout(() => closeContact(), 1200);
+  });
+});
+</script>
+</body>
+</html>
