@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<!-- Montserrat supports Cyrillic/Macedonian characters and is used globally across headings, body text and UI. -->
+<!-- Montserrat поддржува кирилични/македонски знаци и се користи низ наслови, текст и UI елементи. -->
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root{
@@ -110,6 +110,113 @@ h4{font-size:17px;line-height:1.25;font-weight:800;}
 .muted{color:var(--muted);}
 .small-note{font-size:13px;color:var(--muted);line-height:1.6;}
 .dark .small-note{color:rgba(255,255,255,.46);}
+
+
+
+/* VIDEO SECTION - added from original animation/video block */
+#video-section{
+  background:var(--ink);
+  min-height:86vh;
+  padding:118px 5vw 110px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  border-top:1px solid rgba(255,255,255,.08);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+#video-section::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(26,92,255,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,92,255,.055) 1px, transparent 1px);
+  background-size:52px 52px;
+}
+#video-section::after{
+  content:'';
+  position:absolute;
+  width:720px;
+  height:720px;
+  right:-220px;
+  top:-220px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(26,92,255,.30), rgba(13,63,204,.12) 34%, transparent 70%);
+  pointer-events:none;
+}
+.video-label{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.42);
+  margin-bottom:28px;
+  position:relative;
+  z-index:2;
+}
+.video-label .bar{
+  width:34px;
+  height:1px;
+  background:rgba(255,255,255,.20);
+}
+#video-section h2{
+  color:#fff;
+  position:relative;
+  z-index:2;
+  text-align:center;
+  font-size:clamp(34px,4.8vw,66px);
+  line-height:1.04;
+  letter-spacing:-.04em;
+}
+.video-frame{
+  width:100%;
+  max-width:980px;
+  aspect-ratio:16/9;
+  border:1px solid rgba(127,175,255,.32);
+  border-radius:26px;
+  margin-top:50px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(26,92,255,.055);
+  position:relative;
+  z-index:2;
+  overflow:hidden;
+  box-shadow:0 44px 120px rgba(0,0,0,.34), 0 0 0 1px rgba(255,255,255,.04) inset;
+  transition:border-color .3s, transform .3s, box-shadow .3s;
+}
+.video-frame:hover{
+  border-color:rgba(127,175,255,.62);
+  transform:translateY(-3px);
+  box-shadow:0 54px 140px rgba(0,0,0,.42), 0 0 0 1px rgba(255,255,255,.06) inset;
+}
+.video-frame video{
+  width:100%;
+  height:100%;
+  border-radius:26px;
+  display:block;
+  object-fit:cover;
+  background:#000;
+}
+.video-frame .video-резервни{
+  position:absolute;
+  inset:auto 22px 18px 22px;
+  color:rgba(255,255,255,.52);
+  font-size:12px;
+  text-align:center;
+  pointer-events:none;
+}
+@media(max-width:960px){
+  #video-section{min-height:auto;padding:104px 5vw 88px;}
+  .video-frame{border-radius:20px;margin-top:36px;}
+  .video-frame video{border-radius:20px;}
+}
 
 /* HERO */
 #cover{background:var(--ink);min-height:100vh;padding:0;display:grid;grid-template-columns:1.02fr .98fr;align-items:stretch;overflow:hidden;}
@@ -213,11 +320,11 @@ h4{font-size:17px;line-height:1.25;font-weight:800;}
 .definition-layout{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:start;}
 .definition-box{border-left:4px solid var(--blue);padding:28px 30px;background:var(--blue-soft);border-radius:0 20px 20px 0;margin-top:26px;}
 .definition-box p{font-size:17px;color:var(--ink);line-height:1.75;font-weight:500;}
-.scope-table{border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;background:#fff;}
-.scope-row{display:grid;grid-template-columns:170px 1fr;border-bottom:1px solid var(--line);}
-.scope-row:last-child{border-bottom:none;}
-.scope-row .label{padding:18px 20px;background:var(--bg);font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);}
-.scope-row .value{padding:18px 20px;font-size:14px;color:var(--slate);line-height:1.65;}
+.опсег-table{border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;background:#fff;}
+.опсег-row{display:grid;grid-template-columns:170px 1fr;border-bottom:1px solid var(--line);}
+.опсег-row:last-child{border-bottom:none;}
+.опсег-row .label{padding:18px 20px;background:var(--bg);font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);}
+.опсег-row .value{padding:18px 20px;font-size:14px;color:var(--slate);line-height:1.65;}
 
 /* VALUE */
 .value-stack{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:42px;}
@@ -444,7 +551,7 @@ details p{font-size:14px;color:var(--slate);line-height:1.72;margin-top:13px;}
   .risk-row{grid-template-columns:1fr;}
   .risk-cell{border-right:none;border-bottom:1px solid var(--line);}
   .risk-cell:last-child{border-bottom:none;}
-  .scope-row,.req-item{grid-template-columns:1fr;gap:0;}
+  .опсег-row,.req-item{grid-template-columns:1fr;gap:0;}
   .value-stack,.timeline-board,.kpi-grid{grid-template-columns:1fr;}
   .form-grid{grid-template-columns:1fr;}
   .float-contact{left:16px;right:16px;justify-content:center;}
@@ -531,7 +638,7 @@ h4{
 .phase-card p,
 .step-block p,
 .step-note,
-.scope-row .value,
+.опсег-row .value,
 .faq p,
 .form-help{
   font-size: 14.5px;
@@ -564,7 +671,7 @@ h4{
 .ghost-btn,
 .stage-tag,
 .feature-card .future,
-.scope-row .label,
+.опсег-row .label,
 .field label{
   font-size: 11.5px;
   font-weight: 650;
@@ -644,7 +751,7 @@ h4{
 .budget-card,
 .summary-check,
 .problem-map,
-.scope-table{
+.опсег-table{
   letter-spacing: -0.004em;
 }
 .card h4,
@@ -943,7 +1050,7 @@ nav.scrolled{
 }
 
 /* cards, panels, tables */
-.card,.feature-card,.timeline-card,.phase-card,.budget-card,.req-card,.faq,.scope-table,.problem-map,.arch-wrap,.risk-table,.budget-table,.contact-form,.modal{
+.card,.feature-card,.timeline-card,.phase-card,.budget-card,.req-card,.faq,.опсег-table,.problem-map,.arch-wrap,.risk-table,.budget-table,.contact-form,.modal{
   background:rgba(255,255,255,.78);
   border-color:rgba(210,231,252,.86);
   box-shadow:0 18px 60px rgba(36,38,45,.065);
@@ -987,7 +1094,7 @@ nav.scrolled{
   background:linear-gradient(135deg,rgba(16,62,245,.08),rgba(56,221,242,.16));
   border-left-color:#103EF5;
 }
-.scope-row .label{
+.опсег-row .label{
   background:linear-gradient(135deg,#F5F8FE,#EEF6FF);
   color:#103EF5;
 }
@@ -1106,12 +1213,13 @@ input:focus,textarea:focus,select:focus{
     <li><a href="#contact">Контакт</a></li>
   </ul>
   <div class="nav-actions">
+    <button class="nav-lang" onclick="window.print()">Печати / PDF</button>
     <button class="primary-btn" onclick="openContact()">Контакт</button>
     <button class="mobile-menu-btn" id="menuBtn" aria-label="Отвори мени">☰</button>
   </div>
 </nav>
 
-<!-- COVER -->
+<!-- НАСЛОВНА -->
 <section id="cover" class="dark">
   <div class="hero-left">
     <div class="hero-tag reveal"><span class="pulse"></span> Национална платформа за итни јавни тревоги</div>
@@ -1155,11 +1263,16 @@ input:focus,textarea:focus,select:focus{
   </div>
 </section>
 
-<!-- EXECUTIVE SUMMARY -->
+
+
+<!-- ВИДЕО СЕКЦИЈА -->
+
+
+<!-- ИЗВРШНО РЕЗИМЕ -->
 <section id="executive" class="chapter white">
   <div class="wide summary-layout">
     <div class="summary-panel reveal">
-      <div class="chapter-label"><span class="num">01</span><span class="bar"></span> Executive Summary</div>
+      <div class="chapter-label"><span class="num">01</span><span class="bar"></span> Извршно резиме</div>
       <h3>Една страница што ја објаснува целата идеја.</h3>
       <p>Македонски Алерт е национален систем што ги поврзува граѓаните, полицијата, институциите, медиумите и телекомуникациските канали во еден брз и контролиран процес за алармирање при исчезнати деца и лица.</p>
       <div class="summary-checks">
@@ -1176,16 +1289,16 @@ input:focus,textarea:focus,select:focus{
         <div class="card reveal"><div class="card-icon">🎯</div><h4>Главна цел</h4><p>Да се воспостави национален механизам преку кој службено потврдена тревога може да стигне до релевантна јавност за минути, не за часови или денови.</p></div>
         <div class="card reveal d1"><div class="card-icon">🏛️</div><h4>Институционална улога</h4><p>Системот не ја заменува полицијата. Напротив, полицијата останува единствениот официјален активатор на јавна тревога, а технологијата ја забрзува постапката.</p></div>
         <div class="card reveal d2"><div class="card-icon">📲</div><h4>Прва фаза</h4><p>Мобилна апликација, веб-портал, административен панел, модерација, МВР верификација, push нотификации, карта и пријави на сведоштва.</p></div>
-        <div class="card reveal d3"><div class="card-icon">📡</div><h4>Втора фаза</h4><p>Интеграција со ТВ, радио, телекоми, дигитални билборди, портали и официјални социјални канали за национален broadcast.</p></div>
+        <div class="card reveal d3"><div class="card-icon">📡</div><h4>Втора фаза</h4><p>Интеграција со ТВ, радио, телекоми, дигитални билборди, портали и официјални социјални канали за национално масовно известување.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PROBLEM -->
+<!-- ПРОБЛЕМ -->
 <section id="problem" class="chapter soft">
   <div class="wide">
-    <div class="chapter-label"><span class="num">02</span><span class="bar"></span> The Problem</div>
+    <div class="chapter-label"><span class="num">02</span><span class="bar"></span> Проблемот</div>
     <div class="section-head">
       <div>
         <h2 class="reveal">Проблемот не е само исчезнувањето. Проблемот е времето помеѓу исчезнувањето и организираниот одговор.</h2>
@@ -1195,7 +1308,7 @@ input:focus,textarea:focus,select:focus{
     <div class="grid three">
       <div class="card red-card reveal"><div class="card-icon">⏱</div><h4>Изгубени први часови</h4><p>Најкритичниот период често се губи во паника, телефонски повици, непотврдени објави и бавна комуникација меѓу засегнатите страни.</p><ul><li>Нема јасна патека од пријава до јавна тревога.</li><li>Семејството не знае каде да објави и кому да се обрати.</li><li>Граѓаните не знаат дали информацијата е официјална.</li></ul></div>
       <div class="card reveal d1"><div class="card-icon">🌀</div><h4>Информациски хаос</h4><p>Социјалните мрежи помагаат да се прошири информација, но без верификација можат да создадат конфузија, лажни траги и дополнителен ризик.</p><ul><li>Дуплирани и неточни постови.</li><li>Непроверени фотографии и описи.</li><li>Коментари што не стигнуваат до надлежните.</li></ul></div>
-      <div class="card reveal d2"><div class="card-icon">🔒</div><h4>Недостаток на контролирана верификација</h4><p>Јавната тревога мора да биде силна, но ретка и службено потврдена. Ако се користи без правила, јавноста се навикнува и престанува да реагира.</p><ul><li>Потребни се критериуми за активирање.</li><li>Потребен е audit trail за секоја одлука.</li><li>Потребна е правна и оперативна одговорност.</li></ul></div>
+      <div class="card reveal d2"><div class="card-icon">🔒</div><h4>Недостаток на контролирана верификација</h4><p>Јавната тревога мора да биде силна, но ретка и службено потврдена. Ако се користи без правила, јавноста се навикнува и престанува да реагира.</p><ul><li>Потребни се критериуми за активирање.</li><li>Потребен е аудит трага за секоја одлука.</li><li>Потребна е правна и оперативна одговорност.</li></ul></div>
     </div>
     <div class="problem-map reveal d3">
       <h3>Сегашен процес без централен систем</h3>
@@ -1211,10 +1324,10 @@ input:focus,textarea:focus,select:focus{
   </div>
 </section>
 
-<!-- WHO IS AFFECTED -->
+<!-- КОЈ Е ЗАСЕГНАТ -->
 <section id="affected" class="chapter compact white">
   <div class="wide">
-    <div class="chapter-label"><span class="num">03</span><span class="bar"></span> Who Is Affected</div>
+    <div class="chapter-label"><span class="num">03</span><span class="bar"></span> Кој е засегнат</div>
     <h2 class="reveal">Кој е засегнат?</h2>
     <p class="lead reveal d1">Проектот не е само техничка апликација. Тој влијае на семејства, полиција, општини, медиуми, телекоми, училишта, граѓани и целата јавна безбедносна инфраструктура.</p>
     <div class="grid four" style="margin-top:42px">
@@ -1226,64 +1339,82 @@ input:focus,textarea:focus,select:focus{
   </div>
 </section>
 
-<!-- SOLUTION -->
+<!-- РЕШЕНИЕ -->
 <section id="solution" class="chapter blue-soft">
   <div class="wide">
-    <div class="chapter-label"><span class="num">04</span><span class="bar"></span> The Solution</div>
+    <div class="chapter-label"><span class="num">04</span><span class="bar"></span> Решението</div>
     <h2 class="reveal">Предложено решение: еден систем, еден протокол, една вистина.</h2>
     <p class="lead reveal d1">Македонски Алерт создава официјална дигитална патека од прва пријава до јавна тревога, со јасна поделба на одговорностите: граѓанин пријавува, модератор проверува, полиција одобрува, системот дистрибуира, јавноста реагира.</p>
     <div class="solution-diagram reveal d2">
       <div class="diagram-node"><div class="badge red">Влез</div><h4>Пријава и докази</h4><p>Фотографија, опис, последна локација, време, контакт лице, дополнителни детали и првични документи.</p><div class="diagram-arrow">→</div></div>
       <div class="diagram-node center"><div class="badge">Контрола</div><h3>Македонски Алерт</h3><p>Модерација, МВР верификација, случај, статуси, приоритет, карта, логови, дозволи и контролирана дистрибуција.</p><div class="diagram-arrow">→</div></div>
-      <div class="diagram-node"><div class="badge green">Излез</div><h4>Јавна тревога и одзив</h4><p>Push известувања, јавен профил на случај, сведоштва, медиумски канали, телеком broadcast и аналитика.</p></div>
+      <div class="diagram-node"><div class="badge green">Излез</div><h4>Јавна тревога и одзив</h4><p>Push известувања, јавен профил на случај, сведоштва, медиумски канали, телеком масовно известување и аналитика.</p></div>
     </div>
     <div class="grid three" style="margin-top:22px">
       <div class="card reveal"><div class="card-icon">🧭</div><h4>Водечки принцип</h4><p>Системот мора да биде брз, но не неконтролиран. Секоја тревога мора да биде проверена, правно покриена и оперативно корисна.</p></div>
-      <div class="card reveal d1"><div class="card-icon">🧩</div><h4>Модуларен пристап</h4><p>Проектот се гради фазно: прво стабилен MVP и пилот, потоа институционална интеграција, потоа национален broadcast.</p></div>
-      <div class="card reveal d2"><div class="card-icon">📈</div><h4>Мерлив резултат</h4><p>Секој процес се мери: време до прием, време до проверка, време до тревога, број сведоштва, покриеност и resolved случаи.</p></div>
+      <div class="card reveal d1"><div class="card-icon">🧩</div><h4>Модуларен пристап</h4><p>Проектот се гради фазно: прво стабилен MVP и пилот, потоа институционална интеграција, потоа национално масовно известување.</p></div>
+      <div class="card reveal d2"><div class="card-icon">📈</div><h4>Мерлив резултат</h4><p>Секој процес се мери: време до прием, време до проверка, време до тревога, број сведоштва, покриеност и решени случаи.</p></div>
     </div>
   </div>
 </section>
 
-<!-- WHAT IS IT -->
+<!-- ШТО Е ТОА -->
 <section id="what" class="chapter white">
   <div class="wide definition-layout">
     <div>
-      <div class="chapter-label"><span class="num">05</span><span class="bar"></span> What Is It?</div>
+      <div class="chapter-label"><span class="num">05</span><span class="bar"></span> Што е тоа?</div>
       <h2 class="reveal">Што точно е Македонски Алерт?</h2>
       <p class="lead reveal d1">Тоа е национална платформа за управување со итни јавни тревоги поврзани со исчезнати деца и лица, изградена како комбинација од мобилна апликација, веб-портал, административен систем, API инфраструктура и протокол за државна верификација.</p>
       <div class="definition-box reveal d2"><p>Најкратко: Македонски Алерт е дигитален мост меѓу граѓаните и институциите во момент кога времето е најважниот ресурс.</p></div>
     </div>
-    <div class="scope-table reveal d3">
-      <div class="scope-row"><div class="label">Цел</div><div class="value">Да овозможи побрза, поточна и службено контролирана јавна реакција при исчезнати деца и лица.</div></div>
-      <div class="scope-row"><div class="label">Опсег</div><div class="value">Мобилни апликации, јавен веб-портал, административен панел, МВР верификација, пријави на сведоштва, нотификации, аналитика, логови и интеграции.</div></div>
-      <div class="scope-row"><div class="label">Не е</div><div class="value">Не е замена за полицијата, не е социјална мрежа, не е неконтролирана јавна база и не е канал каде било кој може самостојно да активира национална тревога.</div></div>
-      <div class="scope-row"><div class="label">Корисници</div><div class="value">Граѓани, семејства, модератори, МВР оператори, медиумски партнери, општини, телекоми и назначени институционални лица.</div></div>
-      <div class="scope-row"><div class="label">Функционалност</div><div class="value">Пријава, преглед, проверка, одобрување, јавна тревога, геонасочување, сведоштва, карта, статуси, затворање на случај и извештаи.</div></div>
+    <div class="опсег-table reveal d3">
+      <div class="опсег-row"><div class="label">Цел</div><div class="value">Да овозможи побрза, поточна и службено контролирана јавна реакција при исчезнати деца и лица.</div></div>
+      <div class="опсег-row"><div class="label">Опсег</div><div class="value">Мобилни апликации, јавен веб-портал, административен панел, МВР верификација, пријави на сведоштва, нотификации, аналитика, логови и интеграции.</div></div>
+      <div class="опсег-row"><div class="label">Не е</div><div class="value">Не е замена за полицијата, не е социјална мрежа, не е неконтролирана јавна база и не е канал каде било кој може самостојно да активира национална тревога.</div></div>
+      <div class="опсег-row"><div class="label">Корисници</div><div class="value">Граѓани, семејства, модератори, МВР оператори, медиумски партнери, општини, телекоми и назначени институционални лица.</div></div>
+      <div class="опсег-row"><div class="label">Функционалност</div><div class="value">Пријава, преглед, проверка, одобрување, јавна тревога, геонасочување, сведоштва, карта, статуси, затворање на случај и извештаи.</div></div>
     </div>
   </div>
 </section>
 
-<!-- WHY NEED -->
+<!-- ЗОШТО Е ПОТРЕБЕН -->
 <section id="whyneed" class="chapter soft">
   <div class="wide">
-    <div class="chapter-label"><span class="num">06</span><span class="bar"></span> Why Do We Need It?</div>
+    <div class="chapter-label"><span class="num">06</span><span class="bar"></span> Зошто ни е потребен?</div>
     <h2 class="reveal">Зошто ни е потребен?</h2>
     <p class="lead reveal d1">Затоа што секоја модерна држава треба да има официјален механизам за брзо мобилизирање на јавноста кога постои ризик за живот, безбедност или дете. Ова не е само апликација, туку јавна услуга и дел од национална отпорност.</p>
     <div class="value-stack">
       <div class="value-card reveal"><div class="num">01</div><h4>Јавна безбедност</h4><p>Побрза мобилизација на јавноста, подобро насочување на сведоштвата и помала зависност од случајно споделување на социјални мрежи.</p></div>
-      <div class="value-card reveal d1"><div class="num">02</div><h4>Институционална ефикасност</h4><p>Полицијата добива стандардизиран workflow, централен преглед, приоритетизација и документиран audit trail за секоја одлука.</p></div>
+      <div class="value-card reveal d1"><div class="num">02</div><h4>Институционална ефикасност</h4><p>Полицијата добива стандардизиран работен тек, централен преглед, приоритетизација и документиран аудит трага за секоја одлука.</p></div>
       <div class="value-card reveal d2"><div class="num">03</div><h4>Доверба</h4><p>Граѓаните знаат дека тревогата е официјална, проверена и релевантна. Тоа ја намалува конфузијата и ја зголемува подготвеноста за реакција.</p></div>
       <div class="value-card reveal d3"><div class="num">04</div><h4>Долгорочна вредност</h4><p>Еднаш изградената инфраструктура може да се прошири и за други безбедносни сценарија, со јасни правила и државна контрола.</p></div>
     </div>
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
+<!-- КАКО РАБОТИ -->
 <section id="how" class="chapter white">
   <div class="wide">
-    <div class="chapter-label"><span class="num">07</span><span class="bar"></span> How It Works</div>
-    <h2 class="reveal">Детален workflow: од пријава до разрешување.</h2>
+    <div class="chapter-label"><span class="num">07</span><span class="bar"></span> Како работи</div>
+    <section id="video-section">
+  <div class="">
+    <span class="bar"></span>
+    Видео приказ
+    <span class="bar"></span>
+  </div>
+
+  <h2 class="reveal d1" style="text-align:center">
+    Како функционира<br>Македонски Алерт
+  </h2>
+
+  <div class="video-frame reveal d2">
+    <video controls playsinline preload="metadata">
+      <source src="Media (6).mp4" type="video/mp4">
+      Вашиот прелистувач не го поддржува видео елементот.
+    </video>
+  </div>
+</section>
+    <h2 class="reveal">Детален работен тек: од пријава до разрешување.</h2>
     <p class="lead reveal d1">Процесот мора да биде доволно брз за итна реакција, но доволно контролиран за да спречи злоупотреба, лажни тревоги и нарушување на истрага.</p>
     <div class="steps-layout">
       <div class="steps-left reveal d1">
@@ -1303,10 +1434,10 @@ input:focus,textarea:focus,select:focus{
         <div class="step-block reveal"><div class="step-top"><div class="step-num-badge">01</div><div><h4>Пријавување од семејство, граѓанин или институција</h4><p>Пријавувачот внесува податоци: име, возраст, фотографија, опис, облека, последна позната локација, време на исчезнување, контакт лице и дополнителни документи. Формата мора да биде кратка за панични ситуации, но доволно структурирана за полицијата.</p></div></div><div class="step-note">Системот треба да има режим “итна пријава” со минимални задолжителни полиња и можност за дополнување подоцна.</div></div>
         <div class="step-block reveal d1"><div class="step-top"><div class="step-num-badge">02</div><div><h4>Автоматска техничка проверка</h4><p>Пред човечки преглед, системот проверува дали има дуплирана пријава, недостасувачки полиња, сомнителни податоци, невалидни контакти, недозволен формат на фотографија и основни злоупотреби.</p></div></div></div>
         <div class="step-block reveal d2"><div class="step-top"><div class="step-num-badge">03</div><div><h4>Модераторски преглед</h4><p>Назначен оперативен тим ја прегледува пријавата, контактира со пријавувачот ако е потребно, ги проверува основните информации и ја подготвува за службена одлука. Овој чекор го спречува системот да стане јавна табла без контрола.</p></div></div></div>
-        <div class="step-block reveal d3"><div class="step-top"><div class="step-num-badge">04</div><div><h4>МВР верификација и одлука</h4><p>Само овластено лице од МВР може да одобри јавна тревога. Во панелот се прикажуваат сите податоци, ризик, локација, предложен радиус и препорачани канали. Одлуката се логира со време, корисник и причина.</p></div></div><div class="step-note">Ова е критичната governance точка: јавната тревога не смее да биде активирана од граѓанин или приватен оператор.</div></div>
+        <div class="step-block reveal d3"><div class="step-top"><div class="step-num-badge">04</div><div><h4>МВР верификација и одлука</h4><p>Само овластено лице од МВР може да одобри јавна тревога. Во панелот се прикажуваат сите податоци, ризик, локација, предложен радиус и препорачани канали. Одлуката се логира со време, корисник и причина.</p></div></div><div class="step-note">Ова е критичната точка на управување: јавната тревога не смее да биде активирана од граѓанин или приватен оператор.</div></div>
         <div class="step-block reveal"><div class="step-top"><div class="step-num-badge">05</div><div><h4>Активирање на тревога</h4><p>Откако ќе се одобри, системот создава јавен профил на случај, испраќа push нотификации, активира геонасочување и подготвува медиумски пакет со фотографија, краток опис, последна локација и официјален контакт.</p></div></div></div>
         <div class="step-block reveal d1"><div class="step-top"><div class="step-num-badge">06</div><div><h4>Граѓански одзив</h4><p>Граѓаните добиваат тревога и можат да пријават информација преку едноставна форма: “го видов”, “можна локација”, “фотографија”, “регистарска табличка”, “насока на движење”. Секое сведоштво оди во модерација пред да се прикаже како оперативен сигнал.</p></div></div></div>
-        <div class="step-block reveal d2"><div class="step-top"><div class="step-num-badge">07</div><div><h4>Оперативна карта и приоритетизација</h4><p>Сведоштвата се прикажуваат на карта за овластени оператори. Системот може да групира слични пријави, да означува confidence level и да помага во разбирање на движењето без да открива чувствителни податоци јавно.</p></div></div></div>
+        <div class="step-block reveal d2"><div class="step-top"><div class="step-num-badge">07</div><div><h4>Оперативна карта и приоритетизација</h4><p>Сведоштвата се прикажуваат на карта за овластени оператори. Системот може да групира слични пријави, да означува ниво на доверба и да помага во разбирање на движењето без да открива чувствителни податоци јавно.</p></div></div></div>
         <div class="step-block reveal d3"><div class="step-top"><div class="step-num-badge">08</div><div><h4>Ажурирања и контрола на јавната комуникација</h4><p>Доколку има нови информации, МВР може да испрати службено ажурирање. Системот ги известува корисниците само со релевантни промени, за да се избегне замор од нотификации.</p></div></div></div>
         <div class="step-block reveal"><div class="step-top"><div class="step-num-badge">09</div><div><h4>Затворање на случај и извештај</h4><p>Кога случајот е разрешен, тревогата се затвора, јавноста се известува, податоците се архивираат според правни правила, а системот генерира извештај: време на реакција, канали, сведоштва, исход и препораки.</p></div></div></div>
       </div>
@@ -1314,10 +1445,10 @@ input:focus,textarea:focus,select:focus{
   </div>
 </section>
 
-<!-- KEY FEATURES -->
+<!-- КЛУЧНИ ФУНКЦИОНАЛНОСТИ -->
 <section id="features" class="chapter soft">
   <div class="wide">
-    <div class="chapter-label"><span class="num">08</span><span class="bar"></span> Key Features</div>
+    <div class="chapter-label"><span class="num">08</span><span class="bar"></span> Клучни функционалности</div>
     <h2 class="reveal">Клучни функционалности.</h2>
     <p class="lead reveal d1">Функционалностите се поделени на основни MVP функции, институционални функции и идни проширувања. Така проектот може да започне реално, а потоа да расте без да се препишува од нула.</p>
     <div class="feature-matrix">
@@ -1327,226 +1458,226 @@ input:focus,textarea:focus,select:focus{
       <div class="feature-card reveal"><h4><span>🗺️</span>Оперативна карта</h4><p>Карта за активни случаи и сведоштва, видлива само за овластени оператори со јасни нивоа на пристап.</p></div>
       <div class="feature-card reveal d1"><h4><span>🔔</span>Гео-нотификации</h4><p>Push известувања насочени по регион, општина или радиус, за да се известат најрелевантните граѓани.</p></div>
       <div class="feature-card reveal d2"><h4><span>🔍</span>Сведоштва</h4><p>Граѓаните испраќаат информации, фотографии и локации. Системот ги групира и ги испраќа до модератори и МВР.</p></div>
-      <div class="feature-card reveal"><h4><span>📊</span>Аналитика</h4><p>Dashboard за време на реакција, број корисници, канали, сведоштва, покриеност, активни случаи и завршени случаи.</p></div>
-      <div class="feature-card reveal d1"><h4><span>🔐</span>Audit logs</h4><p>Секоја акција се бележи: кој прегледал, кој одобрил, кога е испратена тревога и кои промени се направени.</p></div>
+      <div class="feature-card reveal"><h4><span>📊</span>Аналитика</h4><p>Контролна табла за време на реакција, број корисници, канали, сведоштва, покриеност, активни случаи и завршени случаи.</p></div>
+      <div class="feature-card reveal d1"><h4><span>🔐</span>Аудит логови</h4><p>Секоја акција се бележи: кој прегледал, кој одобрил, кога е испратена тревога и кои промени се направени.</p></div>
       <div class="feature-card reveal d2"><h4><span>♿</span>Пристапност</h4><p>Големи копчиња, јасен контраст, македонски и албански јазик, опција за гласовно читање и едноставни инструкции.</p></div>
       <div class="feature-card reveal"><h4><span>📺</span>Медиумска интеграција</h4><p>Стандарден пакет за ТВ, радио, портали и билборди со официјални податоци и графички шаблон.</p><span class="future">Фаза 2</span></div>
-      <div class="feature-card reveal d1"><h4><span>💬</span>SMS / Cell Broadcast</h4><p>Интеграција со телекоми за масовни пораки и/или cell broadcast кога постои правна и техничка основа.</p><span class="future">Фаза 2</span></div>
-      <div class="feature-card reveal d2"><h4><span>🤖</span>AI triage support</h4><p>Помошна анализа за дуплирани сведоштва, слични локации и приоритет, но без автоматско носење полициски одлуки.</p><span class="future">Фаза 3</span></div>
+      <div class="feature-card reveal d1"><h4><span>💬</span>SMS / Cell Broadcast</h4><p>Интеграција со телекоми за масовни пораки и/или Cell Broadcast кога постои правна и техничка основа.</p><span class="future">Фаза 2</span></div>
+      <div class="feature-card reveal d2"><h4><span>🤖</span>AI поддршка за тријажа</h4><p>Помошна анализа за дуплирани сведоштва, слични локации и приоритет, но без автоматско носење полициски одлуки.</p><span class="future">Фаза 3</span></div>
     </div>
   </div>
 </section>
 
-<!-- USER JOURNEYS -->
+<!-- КОРИСНИЧКИ ПАТЕКИ -->
 <section id="journeys" class="chapter compact white">
   <div class="wide">
-    <div class="chapter-label"><span class="num">09</span><span class="bar"></span> User Journey</div>
+    <div class="chapter-label"><span class="num">09</span><span class="bar"></span> Кориснички патеки</div>
     <h2 class="reveal">Кориснички патеки.</h2>
     <p class="lead reveal d1">За системот да биде успешен, секој тип корисник мора да има јасна, кратка и безбедна патека.</p>
     <div class="grid three" style="margin-top:42px">
       <div class="card reveal"><div class="badge red">Семејство</div><h4>Пријавување исчезнато лице</h4><ul><li>Отвора апликација или веб.</li><li>Внесува основни податоци и фотографија.</li><li>Добива референтен број.</li><li>Може да дополнува информации.</li><li>Не активира самостојно јавна тревога.</li></ul></div>
       <div class="card reveal d1"><div class="badge">МВР оператор</div><h4>Одлука и контрола</h4><ul><li>Ги гледа сите пријави.</li><li>Проверува критериуми.</li><li>Одобрува или одбива јавна тревога.</li><li>Го избира радиусот и каналите.</li><li>Ги следи сведоштвата.</li></ul></div>
-      <div class="card reveal d2"><div class="badge green">Граѓанин</div><h4>Реакција на тревога</h4><ul><li>Добива нотификација.</li><li>Гледа само проверени информации.</li><li>Испраќа сведоштво.</li><li>Не гледа чувствителни детали.</li><li>Добива update кога е релевантно.</li></ul></div>
+      <div class="card reveal d2"><div class="badge green">Граѓанин</div><h4>Реакција на тревога</h4><ul><li>Добива нотификација.</li><li>Гледа само проверени информации.</li><li>Испраќа сведоштво.</li><li>Не гледа чувствителни детали.</li><li>Добива ажурирање кога е релевантно.</li></ul></div>
     </div>
   </div>
 </section>
 
-<!-- ARCHITECTURE -->
+<!-- АРХИТЕКТУРА -->
 <section id="architecture" class="chapter soft">
   <div class="wide">
-    <div class="chapter-label"><span class="num">10</span><span class="bar"></span> System Architecture</div>
+    <div class="chapter-label"><span class="num">10</span><span class="bar"></span> Системска архитектура</div>
     <h2 class="reveal">Системска архитектура.</h2>
     <p class="lead reveal d1">Архитектурата треба да биде стабилна, безбедна, скалабилна и прилагодена за државна употреба. Најважно е да има јасна поделба помеѓу јавни функции, службени функции и интеграции.</p>
     <div class="arch-wrap reveal d2">
       <div class="arch-grid">
         <div class="arch-col">
-          <div class="arch-title">Frontend / Кориснички канали</div>
-          <div class="arch-box"><h4>Mobile App</h4><p>iOS и Android апликација за тревоги, сведоштва и јавни информации.</p></div>
-          <div class="arch-box"><h4>Public Web Portal</h4><p>Јавна страница со активни официјални случаи и безбедносни инструкции.</p></div>
-          <div class="arch-box"><h4>Admin Dashboard</h4><p>Интерфејс за модератори, МВР оператори и овластени институции.</p></div>
+          <div class="arch-title">Кориснички канали / Frontend</div>
+          <div class="arch-box"><h4>Мобилна апликација</h4><p>iOS и Android апликација за тревоги, сведоштва и јавни информации.</p></div>
+          <div class="arch-box"><h4>Јавен веб-портал</h4><p>Јавна страница со активни официјални случаи и безбедносни инструкции.</p></div>
+          <div class="arch-box"><h4>Административен панел</h4><p>Интерфејс за модератори, МВР оператори и овластени институции.</p></div>
         </div>
         <div class="arch-col">
-          <div class="arch-title">Backend / Централна логика</div>
-          <div class="arch-box darkbox"><h4>Case Management API</h4><p>Пријави, статуси, одобрувања, ажурирања, сведоштва и lifecycle на случај.</p></div>
-          <div class="arch-box darkbox"><h4>Verification & Governance Layer</h4><p>Улоги, дозволи, audit logs, двостепено одобрување и правила за активирање.</p></div>
-          <div class="arch-box darkbox"><h4>Notification Engine</h4><p>Push, email, SMS/cell broadcast во иднина, гео-наслови и rate limiting.</p></div>
-          <div class="arch-box darkbox"><h4>Analytics & Reporting</h4><p>KPI извештаи, operational dashboard, системски здравствени индикатори и SLA.</p></div>
+          <div class="arch-title">Централна логика / Backend</div>
+          <div class="arch-box darkbox"><h4>API за управување со случаи</h4><p>Пријави, статуси, одобрувања, ажурирања, сведоштва и животен циклус на случај.</p></div>
+          <div class="arch-box darkbox"><h4>Слој за верификација и управување</h4><p>Улоги, дозволи, аудит логови, двостепено одобрување и правила за активирање.</p></div>
+          <div class="arch-box darkbox"><h4>Механизам за нотификации</h4><p>Push известувања, е-пошта, SMS/Cell Broadcast во иднина, геонасочување и ограничување на бројот на барања.</p></div>
+          <div class="arch-box darkbox"><h4>Аналитика и извештаи</h4><p>KPI извештаи, оперативна контролна табла, системски здравствени индикатори и SLA.</p></div>
         </div>
         <div class="arch-col">
-          <div class="arch-title">Data / Интеграции</div>
-          <div class="arch-box"><h4>Secure Database</h4><p>Шифрирани лични податоци, случаи, сведоштва, документи и логови.</p></div>
-          <div class="arch-box"><h4>File Storage</h4><p>Фотографии и документи со контролиран пристап и retention правила.</p></div>
-          <div class="arch-box"><h4>Maps & Geo Services</h4><p>Геокодирање, радиуси, координати и операциски приказ на карта.</p></div>
-          <div class="arch-box"><h4>External Partners</h4><p>МВР, медиуми, телекоми, општини, билборди и други државни системи.</p></div>
+          <div class="arch-title">Податоци / Интеграции</div>
+          <div class="arch-box"><h4>Безбедна база на податоци</h4><p>Шифрирани лични податоци, случаи, сведоштва, документи и логови.</p></div>
+          <div class="arch-box"><h4>Складирање датотеки</h4><p>Фотографии и документи со контролиран пристап и правила за чување податоци.</p></div>
+          <div class="arch-box"><h4>Мапи и гео-услуги</h4><p>Геокодирање, радиуси, координати и операциски приказ на карта.</p></div>
+          <div class="arch-box"><h4>Надворешни партнери</h4><p>МВР, медиуми, телекоми, општини, билборди и други државни системи.</p></div>
         </div>
       </div>
     </div>
     <div class="grid three" style="margin-top:22px">
-      <div class="card reveal"><div class="card-icon">🔐</div><h4>Безбедносен слој</h4><p>Role-based access control, multi-factor authentication за службени лица, шифрирање, WAF, rate limiting и целосно логирање.</p></div>
-      <div class="card reveal d1"><div class="card-icon">🧱</div><h4>Модуларност</h4><p>Секој канал е посебен модул. Ако SMS интеграцијата дојде подоцна, основниот систем продолжува да работи без промена на core логиката.</p></div>
-      <div class="card reveal d2"><div class="card-icon">☁️</div><h4>Инфраструктура</h4><p>Cloud или државен data center, со production, staging, backups, monitoring и disaster recovery план.</p></div>
+      <div class="card reveal"><div class="card-icon">🔐</div><h4>Безбедносен слој</h4><p>Контрола на пристап според улоги, повеќефакторска автентикација за службени лица, шифрирање, WAF, ограничување на бројот на барања и целосно логирање.</p></div>
+      <div class="card reveal d1"><div class="card-icon">🧱</div><h4>Модуларност</h4><p>Секој канал е посебен модул. Ако SMS интеграцијата дојде подоцна, основниот систем продолжува да работи без промена на основната логика.</p></div>
+      <div class="card reveal d2"><div class="card-icon">☁️</div><h4>Инфраструктура</h4><p>Cloud или државен дата центар, со production, staging, резервни копии, мониторинг и план за обновување при катастрофа.</p></div>
     </div>
   </div>
 </section>
 
-<!-- DATA GOVERNANCE -->
+<!-- УПРАВУВАЊЕ СО ПОДАТОЦИ -->
 <section id="governance" class="chapter compact white">
   <div class="wide">
-    <div class="chapter-label"><span class="num">11</span><span class="bar"></span> Governance, Privacy & Legal</div>
+    <div class="chapter-label"><span class="num">11</span><span class="bar"></span> Управување, приватност и правна рамка</div>
     <h2 class="reveal">Управување, приватност и правна рамка.</h2>
     <p class="lead reveal d1">Ова е област што мора да се дефинира пред продукциско пуштање. Техничкиот систем може да биде подготвен, но без правни правила не смее да се активира национална јавна тревога.</p>
     <div class="grid three" style="margin-top:42px">
       <div class="card reveal"><div class="card-icon">⚖️</div><h4>Критериуми за тревога</h4><p>Правила кога случај може да стане јавна тревога: ризик, возраст, околности, службена пријава, согласности, безбедност на истрага и одлука од овластено лице.</p></div>
       <div class="card reveal d1"><div class="card-icon">🧑‍⚖️</div><h4>Одговорност</h4><p>Да се дефинира кој одобрува, кој објавува, кој ажурира, кој затвора случај и кој има пристап до чувствителни податоци.</p></div>
-      <div class="card reveal d2"><div class="card-icon">🗄️</div><h4>Retention policy</h4><p>Колку долго се чуваат пријавите, фотографиите, сведоштвата и логовите; кога се архивираат; кога се анонимизираат или бришат.</p></div>
-      <div class="card reveal"><div class="card-icon">🔎</div><h4>Audit trail</h4><p>Секој клик со влијание врз случајот мора да биде запис: корисник, време, акција, IP/уред и причина.</p></div>
+      <div class="card reveal d2"><div class="card-icon">🗄️</div><h4>Политика за чување податоци</h4><p>Колку долго се чуваат пријавите, фотографиите, сведоштвата и логовите; кога се архивираат; кога се анонимизираат или бришат.</p></div>
+      <div class="card reveal"><div class="card-icon">🔎</div><h4>Аудит трага</h4><p>Секој клик со влијание врз случајот мора да биде запис: корисник, време, акција, IP/уред и причина.</p></div>
       <div class="card reveal d1"><div class="card-icon">🧒</div><h4>Заштита на малолетници</h4><p>Јавната информација мора да биде минимална и корисна: без чувствителни детали што можат да наштетат на детето, семејството или истрагата.</p></div>
       <div class="card reveal d2"><div class="card-icon">🤝</div><h4>Меморандуми</h4><p>Договори со МВР, медиуми, телекоми, општини и други партнери за процедура, SLA, контакт точки и одговорност.</p></div>
     </div>
   </div>
 </section>
 
-<!-- IMPLEMENTATION -->
+<!-- ИМПЛЕМЕНТАЦИЈА -->
 <section id="implementation" class="chapter soft">
   <div class="wide">
-    <div class="chapter-label"><span class="num">12</span><span class="bar"></span> Implementation</div>
+    <div class="chapter-label"><span class="num">12</span><span class="bar"></span> Имплементација</div>
     <h2 class="reveal">План за имплементација.</h2>
     <p class="lead reveal d1">Проектот треба да се реализира фазно. Така се намалува ризикот, владата добива видлив напредок, а секоја фаза може да се тестира пред да се премине на следната.</p>
     <div class="phase-roadmap">
-      <div class="phase reveal"><div class="phase-index"><div class="phase-num">00</div><div class="phase-time">2–4 недели</div></div><div class="phase-content"><h4>Discovery, правна анализа и детална спецификација</h4><p>Целта е да се утврдат точните процеси, институционални улоги, правни ограничувања, минимални податоци, критериуми за тревога и технички интеграции.</p><div class="phase-lists"><div class="mini-list"><b>Deliverables</b><ul><li>Functional specification</li><li>Process map</li><li>Legal checklist</li><li>Stakeholder matrix</li></ul></div><div class="mini-list"><b>Acceptance criteria</b><ul><li>Одобрени критериуми</li><li>Одобрени улоги</li><li>Одобрен MVP scope</li><li>Потпишан phase plan</li></ul></div></div></div></div>
-      <div class="phase reveal d1"><div class="phase-index"><div class="phase-num">01</div><div class="phase-time">8–12 недели</div></div><div class="phase-content"><h4>MVP: апликација, веб, пријави и основен admin</h4><p>Се гради првата функционална верзија со регистрација, пријава, јавен случај, push известувања, модераторски панел и основна карта.</p><div class="phase-lists"><div class="mini-list"><b>Deliverables</b><ul><li>Mobile app beta</li><li>Public web portal</li><li>Admin dashboard</li><li>Basic notification engine</li></ul></div><div class="mini-list"><b>Acceptance criteria</b><ul><li>Пријава за помалку од 2 минути</li><li>Случај видлив во admin</li><li>Тест push нотификација</li><li>Основни логови</li></ul></div></div></div></div>
-      <div class="phase reveal d2"><div class="phase-index"><div class="phase-num">02</div><div class="phase-time">6–10 недели</div></div><div class="phase-content"><h4>МВР верификација, улоги и безбедносен слој</h4><p>Се додава службена верификација, RBAC, audit logs, MFA за службени лица, одобрување/одбивање тревоги, шаблони за јавна комуникација и извештаи.</p><div class="phase-lists"><div class="mini-list"><b>Deliverables</b><ul><li>MVR operator role</li><li>Approval workflow</li><li>Audit trail</li><li>Security hardening</li></ul></div><div class="mini-list"><b>Acceptance criteria</b><ul><li>Ниту една тревога без МВР</li><li>Секоја одлука логирана</li><li>MFA за службени профили</li><li>Security тестови</li></ul></div></div></div></div>
-      <div class="phase reveal d3"><div class="phase-index"><div class="phase-num">03</div><div class="phase-time">8–12 недели</div></div><div class="phase-content"><h4>Пилот во избрани региони</h4><p>Системот се тестира во контролирани услови со симулации, ограничен регион, назначени оператори, техничка поддршка и мерење на реакцијата.</p><div class="phase-lists"><div class="mini-list"><b>Deliverables</b><ul><li>Pilot operations</li><li>Training sessions</li><li>Incident simulation</li><li>Pilot report</li></ul></div><div class="mini-list"><b>Acceptance criteria</b><ul><li>Успешна симулација</li><li>Време до тревога измерено</li><li>Feedback од оператори</li><li>План за подобрување</li></ul></div></div></div></div>
-      <div class="phase reveal"><div class="phase-index"><div class="phase-num">04</div><div class="phase-time">3–6 месеци</div></div><div class="phase-content"><h4>Национално пуштање и партнерски канали</h4><p>По пилотот, системот се проширува национално. Се додаваат медиумски шаблони, телеком интеграции каде што е возможно, официјални канали и dashboard за национално следење.</p><div class="phase-lists"><div class="mini-list"><b>Deliverables</b><ul><li>National rollout</li><li>Partner onboarding</li><li>Broadcast procedures</li><li>Public campaign</li></ul></div><div class="mini-list"><b>Acceptance criteria</b><ul><li>Покриени сите региони</li><li>24/7 оперативен процес</li><li>SLA со партнери</li><li>Јавна промоција</li></ul></div></div></div></div>
+      <div class="phase reveal"><div class="phase-index"><div class="phase-num">00</div><div class="phase-time">2–4 недели</div></div><div class="phase-content"><h4>Анализа, правна проверка и детална спецификација</h4><p>Целта е да се утврдат точните процеси, институционални улоги, правни ограничувања, минимални податоци, критериуми за тревога и технички интеграции.</p><div class="phase-lists"><div class="mini-list"><b>Испорачани резултати</b><ul><li>Функционална спецификација</li><li>Процесна мапа</li><li>Правна контролна листа</li><li>Матрица на засегнати страни</li></ul></div><div class="mini-list"><b>Критериуми за прифаќање</b><ul><li>Одобрени критериуми</li><li>Одобрени улоги</li><li>Одобрен MVP опсег</li><li>Потпишан фазен план</li></ul></div></div></div></div>
+      <div class="phase reveal d1"><div class="phase-index"><div class="phase-num">01</div><div class="phase-time">8–12 недели</div></div><div class="phase-content"><h4>MVP: апликација, веб, пријави и основен административен панел</h4><p>Се гради првата функционална верзија со регистрација, пријава, јавен случај, push известувања, модераторски панел и основна карта.</p><div class="phase-lists"><div class="mini-list"><b>Испорачани резултати</b><ul><li>Бета верзија на мобилна апликација</li><li>Јавен веб-портал</li><li>Административен панел</li><li>Основен механизам за нотификации</li></ul></div><div class="mini-list"><b>Критериуми за прифаќање</b><ul><li>Пријава за помалку од 2 минути</li><li>Случај видлив во административниот панел</li><li>Тест push нотификација</li><li>Основни логови</li></ul></div></div></div></div>
+      <div class="phase reveal d2"><div class="phase-index"><div class="phase-num">02</div><div class="phase-time">6–10 недели</div></div><div class="phase-content"><h4>МВР верификација, улоги и безбедносен слој</h4><p>Се додава службена верификација, RBAC, аудит логови, MFA за службени лица, одобрување/одбивање тревоги, шаблони за јавна комуникација и извештаи.</p><div class="phase-lists"><div class="mini-list"><b>Испорачани резултати</b><ul><li>Улога за МВР оператор</li><li>Работен тек за одобрување</li><li>Аудит трага</li><li>Зајакнување на безбедноста</li></ul></div><div class="mini-list"><b>Критериуми за прифаќање</b><ul><li>Ниту една тревога без МВР</li><li>Секоја одлука логирана</li><li>MFA за службени профили</li><li>Безбедносни тестови</li></ul></div></div></div></div>
+      <div class="phase reveal d3"><div class="phase-index"><div class="phase-num">03</div><div class="phase-time">8–12 недели</div></div><div class="phase-content"><h4>Пилот во избрани региони</h4><p>Системот се тестира во контролирани услови со симулации, ограничен регион, назначени оператори, техничка поддршка и мерење на реакцијата.</p><div class="phase-lists"><div class="mini-list"><b>Испорачани резултати</b><ul><li>Пилот операции</li><li>Обуки</li><li>Симулација на инцидент</li><li>Пилот извештај</li></ul></div><div class="mini-list"><b>Критериуми за прифаќање</b><ul><li>Успешна симулација</li><li>Време до тревога измерено</li><li>Повратни информации од оператори</li><li>План за подобрување</li></ul></div></div></div></div>
+      <div class="phase reveal"><div class="phase-index"><div class="phase-num">04</div><div class="phase-time">3–6 месеци</div></div><div class="phase-content"><h4>Национално пуштање и партнерски канали</h4><p>По пилотот, системот се проширува национално. Се додаваат медиумски шаблони, телеком интеграции каде што е возможно, официјални канали и контролна табла за национално следење.</p><div class="phase-lists"><div class="mini-list"><b>Испорачани резултати</b><ul><li>Национално пуштање</li><li>Вклучување партнери</li><li>Процедури за масовно известување</li><li>Јавна кампања</li></ul></div><div class="mini-list"><b>Критериуми за прифаќање</b><ul><li>Покриени сите региони</li><li>24/7 оперативен процес</li><li>SLA со партнери</li><li>Јавна промоција</li></ul></div></div></div></div>
     </div>
   </div>
 </section>
 
-<!-- REQUIREMENTS -->
+<!-- БАРАЊА -->
 <section id="requirements" class="chapter compact white">
   <div class="wide">
-    <div class="chapter-label"><span class="num">13</span><span class="bar"></span> Requirements</div>
+    <div class="chapter-label"><span class="num">13</span><span class="bar"></span> Барања</div>
     <h2 class="reveal">Што е потребно за проектот?</h2>
-    <p class="lead reveal d1">Оваа секција ги дели потребите на технички, правни, оперативни и партнерски. Така секој stakeholder знае што треба да обезбеди.</p>
+    <p class="lead reveal d1">Оваа секција ги дели потребите на технички, правни, оперативни и партнерски. Така секој засегната страна знае што треба да обезбеди.</p>
     <div class="req-grid">
-      <div class="req-card reveal"><header><h4>Технички барања</h4></header><div class="req-body"><div class="req-item"><b>Инфраструктура</b><span>Cloud hosting или државен data center, production/staging околини, backup и monitoring.</span></div><div class="req-item"><b>APIs</b><span>Notification APIs, maps/geocoding, SMS/cell broadcast integration, media distribution APIs.</span></div><div class="req-item"><b>Безбедност</b><span>MFA, RBAC, шифрирање, WAF, penetration testing, audit logs и incident response.</span></div><div class="req-item"><b>Уреди</b><span>Тест iOS/Android уреди, операторски компјутери и сигурен интернет за контролен центар.</span></div></div></div>
-      <div class="req-card reveal d1"><header><h4>Правни и институционални барања</h4></header><div class="req-body"><div class="req-item"><b>Критериуми</b><span>Официјални правила кога се активира јавна тревога и кој има право да ја активира.</span></div><div class="req-item"><b>Согласности</b><span>Правила за обработка на лични податоци, особено за малолетници и чувствителни случаи.</span></div><div class="req-item"><b>Меморандуми</b><span>Договори со МВР, медиуми, телекоми, општини и други партнери.</span></div><div class="req-item"><b>Архивирање</b><span>Retention policy, бришење, анонимизација и пристап до историски случаи.</span></div></div></div>
-      <div class="req-card reveal d2"><header><h4>Оперативни барања</h4></header><div class="req-body"><div class="req-item"><b>Тим</b><span>Project manager, product owner, developers, designer, QA, DevOps, security consultant и legal advisor.</span></div><div class="req-item"><b>24/7 процес</b><span>Јасна дежурна линија, escalation procedure и замени за критични улоги.</span></div><div class="req-item"><b>Обука</b><span>Training за МВР оператори, модератори, медиумски контакти и општински координатори.</span></div><div class="req-item"><b>Поддршка</b><span>Helpdesk, bug tracking, incident response и редовно одржување.</span></div></div></div>
+      <div class="req-card reveal"><header><h4>Технички барања</h4></header><div class="req-body"><div class="req-item"><b>Инфраструктура</b><span>Cloud hosting или државен дата центар, production/staging околини, резервни копии и мониторинг.</span></div><div class="req-item"><b>API-и</b><span>API-и за нотификации, мапи/геокодирање, SMS/Cell Broadcast интеграција и API-и за медиумска дистрибуција.</span></div><div class="req-item"><b>Безбедност</b><span>MFA, RBAC, шифрирање, WAF, пенетрационо тестирање, аудит логови и одговор при инцидент.</span></div><div class="req-item"><b>Уреди</b><span>Тест iOS/Android уреди, операторски компјутери и сигурен интернет за контролен центар.</span></div></div></div>
+      <div class="req-card reveal d1"><header><h4>Правни и институционални барања</h4></header><div class="req-body"><div class="req-item"><b>Критериуми</b><span>Официјални правила кога се активира јавна тревога и кој има право да ја активира.</span></div><div class="req-item"><b>Согласности</b><span>Правила за обработка на лични податоци, особено за малолетници и чувствителни случаи.</span></div><div class="req-item"><b>Меморандуми</b><span>Договори со МВР, медиуми, телекоми, општини и други партнери.</span></div><div class="req-item"><b>Архивирање</b><span>Политика за чување податоци, бришење, анонимизација и пристап до историски случаи.</span></div></div></div>
+      <div class="req-card reveal d2"><header><h4>Оперативни барања</h4></header><div class="req-body"><div class="req-item"><b>Тим</b><span>Проектен менаџер, сопственик на производ, развивачи, дизајнер, QA, DevOps, безбедносен консултант и правен советник.</span></div><div class="req-item"><b>24/7 процес</b><span>Јасна дежурна линија, процедура за ескалација и замени за критични улоги.</span></div><div class="req-item"><b>Обука</b><span>Обука за МВР оператори, модератори, медиумски контакти и општински координатори.</span></div><div class="req-item"><b>Поддршка</b><span>Центар за поддршка, следење грешки, одговор при инцидент и редовно одржување.</span></div></div></div>
       <div class="req-card reveal d3"><header><h4>Комуникациски барања</h4></header><div class="req-body"><div class="req-item"><b>Брендинг</b><span>Официјално име, лого, визуелен систем, јазични верзии и шаблони за тревога.</span></div><div class="req-item"><b>Јавна кампања</b><span>Едукативни видеа, социјални објави, медиумски гостувања, училиштa и општини.</span></div><div class="req-item"><b>FAQ</b><span>Што е тревога, кога се активира, како се пријавува сведоштво и што не треба да прават граѓаните.</span></div><div class="req-item"><b>Кризни пораки</b><span>Подготвени шаблони за активна тревога, ажурирање и затворен случај.</span></div></div></div>
     </div>
   </div>
 </section>
 
-<!-- OUR SIDE / CLIENT SIDE -->
+<!-- НАША СТРАНА / КЛИЕНТСКА СТРАНА -->
 <section id="sides" class="chapter soft">
   <div class="wide">
-    <div class="chapter-label"><span class="num">14</span><span class="bar"></span> Responsibilities</div>
+    <div class="chapter-label"><span class="num">14</span><span class="bar"></span> Одговорности</div>
     <h2 class="reveal">Што треба од наша страна и што треба од клиентот/партнерот?</h2>
     <p class="lead reveal d1">Проектот ќе успее само ако техничката страна и институционалната страна работат како еден тим. Подолу е јасна поделба на одговорности.</p>
     <div class="side-by-side">
       <div class="responsibility reveal">
         <h3>Од наша страна</h3>
-        <div class="res-line"><div class="res-icon">👨‍💻</div><div><b>Развој и техничка реализација</b><span>Frontend, backend, база, admin, апликација, API, инфраструктура, мониторинг и deployment.</span></div></div>
+        <div class="res-line"><div class="res-icon">👨‍💻</div><div><b>Развој и техничка реализација</b><span>Frontend, backend, база, административен панел, апликација, API, инфраструктура, мониторинг и пуштање во работа.</span></div></div>
         <div class="res-line"><div class="res-icon">🎨</div><div><b>UX/UI и брендинг</b><span>Јасен интерфејс за панични ситуации, пристапност, визуелен систем и официјални шаблони.</span></div></div>
-        <div class="res-line"><div class="res-icon">🧪</div><div><b>Тестирање</b><span>QA, security тестови, load тестови, симулации на тревога и pilot feedback.</span></div></div>
-        <div class="res-line"><div class="res-icon">📋</div><div><b>Проектен менаџмент</b><span>Roadmap, weekly status, ризици, документација, sprint planning и stakeholder coordination.</span></div></div>
-        <div class="res-line"><div class="res-icon">🔧</div><div><b>Одржување</b><span>Bug fixes, monitoring, backups, updates, support и технички подобрувања по пуштање.</span></div></div>
+        <div class="res-line"><div class="res-icon">🧪</div><div><b>Тестирање</b><span>QA, безбедносни тестови, тестови за оптоварување, симулации на тревога и повратни информации од пилот.</span></div></div>
+        <div class="res-line"><div class="res-icon">📋</div><div><b>Проектен менаџмент</b><span>Патоказ, неделен статус, ризици, документација, планирање на спринтови и координација со засегнати страни.</span></div></div>
+        <div class="res-line"><div class="res-icon">🔧</div><div><b>Одржување</b><span>Поправки на грешки, мониторинг, резервни копии, ажурирања, поддршка и технички подобрувања по пуштање.</span></div></div>
       </div>
       <div class="responsibility dark-r reveal d1">
         <h3>Од владата / клиентот / партнерот</h3>
         <div class="res-line"><div class="res-icon">🏛️</div><div><b>Официјални одлуки</b><span>Кој е носител на проектот, кој одобрува тревоги и кои институции се вклучени.</span></div></div>
         <div class="res-line"><div class="res-icon">⚖️</div><div><b>Правна рамка</b><span>Критериуми за тревога, правила за лични податоци, одговорност и јавна комуникација.</span></div></div>
         <div class="res-line"><div class="res-icon">🔑</div><div><b>Пристапи и интеграции</b><span>Контакти со МВР, телекоми, медиуми, општини, државни системи и технички лица.</span></div></div>
-        <div class="res-line"><div class="res-icon">✅</div><div><b>Брз feedback</b><span>Одобрување на дизајн, текстови, процеси, тест сценарија и pilot резултати.</span></div></div>
+        <div class="res-line"><div class="res-icon">✅</div><div><b>Брзи повратни информации</b><span>Одобрување на дизајн, текстови, процеси, тест сценарија и пилот резултати.</span></div></div>
         <div class="res-line"><div class="res-icon">📣</div><div><b>Јавна промоција</b><span>Официјална кампања за преземање на апликацијата и објаснување како граѓаните да реагираат.</span></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- TIMELINE -->
+<!-- ВРЕМЕНСКА РАМКА -->
 <section id="timeline" class="chapter compact white">
   <div class="wide">
-    <div class="chapter-label"><span class="num">15</span><span class="bar"></span> Timeline</div>
+    <div class="chapter-label"><span class="num">15</span><span class="bar"></span> Временска рамка</div>
     <h2 class="reveal">Предлог временска рамка.</h2>
-    <p class="lead reveal d1">Временската рамка е индикативна и треба да се финализира по discovery фазата. Најважно е да не се оди директно на национално пуштање без контролирана пилот фаза.</p>
+    <p class="lead reveal d1">Временската рамка е индикативна и треба да се финализира по аналитичката фаза. Најважно е да не се оди директно на национално пуштање без контролирана пилот фаза.</p>
     <div class="timeline-board">
-      <div class="timeline-card reveal"><div class="duration">Месец 1</div><h4>Discovery и спецификација</h4><p>Процеси, правни правила, stakeholders, MVP scope, техничка архитектура и детална понуда.</p></div>
-      <div class="timeline-card reveal d1"><div class="duration">Месец 2–4</div><h4>MVP развој</h4><p>Апликација, веб, admin, пријави, нотификации, основен workflow и тестирање.</p></div>
-      <div class="timeline-card reveal d2"><div class="duration">Месец 5–6</div><h4>МВР workflow и pilot</h4><p>Верификација, безбедност, обука, симулации, pilot регион и оптимизација.</p></div>
+      <div class="timeline-card reveal"><div class="duration">Месец 1</div><h4>Анализа и спецификација</h4><p>Процеси, правни правила, засегнати страни, MVP опсег, техничка архитектура и детална понуда.</p></div>
+      <div class="timeline-card reveal d1"><div class="duration">Месец 2–4</div><h4>MVP развој</h4><p>Апликација, веб, административен панел, пријави, нотификации, основен работен тек и тестирање.</p></div>
+      <div class="timeline-card reveal d2"><div class="duration">Месец 5–6</div><h4>МВР работен тек и пилот</h4><p>Верификација, безбедност, обука, симулации, пилот регион и оптимизација.</p></div>
       <div class="timeline-card reveal d3"><div class="duration">Месец 7+</div><h4>Национално ширење</h4><p>Медиуми, телекоми, јавна кампања, регионална покриеност и континуирана поддршка.</p></div>
     </div>
   </div>
 </section>
 
-<!-- BUDGET -->
+<!-- БУЏЕТ -->
 <section id="budget" class="chapter soft">
   <div class="wide">
-    <div class="chapter-label"><span class="num">16</span><span class="bar"></span> Budget</div>
+    <div class="chapter-label"><span class="num">16</span><span class="bar"></span> Буџет</div>
     <h2 class="reveal">Буџетска структура.</h2>
-    <p class="lead reveal d1">Точниот буџет зависи од конечниот scope, дали инфраструктурата ќе биде cloud или државен data center, кои интеграции ќе бидат задолжителни и колкава ќе биде националната кампања. Подолу е структура за владина проценка и планирање.</p>
+    <p class="lead reveal d1">Точниот буџет зависи од конечниот опсег, дали инфраструктурата ќе биде cloud или државен дата центар, кои интеграции ќе бидат задолжителни и колкава ќе биде националната кампања. Подолу е структура за владина проценка и планирање.</p>
     <table class="budget-table reveal d2">
       <thead><tr><th>Категорија</th><th>Што вклучува</th><th>Проценка / начин на планирање</th></tr></thead>
       <tbody>
-        <tr><td>Discovery и спецификација</td><td>Работилници, процеси, правна анализа, техничка архитектура, MVP scope, проектен план.</td><td>Фиксна фаза пред развој. Препорачливо: 2–4 недели.</td></tr>
-        <tr><td>Развој на MVP</td><td>Mobile app, public web, admin dashboard, backend, база, нотификации, basic reporting.</td><td>Најголем дел од првата инвестиција. Зависи од бројот на функции и платформи.</td></tr>
-        <tr><td>Безбедност и compliance</td><td>MFA, RBAC, audit logs, penetration testing, privacy review, incident response plan.</td><td>Не треба да се третира како optional, бидејќи системот обработува чувствителни податоци.</td></tr>
-        <tr><td>Инфраструктура</td><td>Hosting, storage, backups, monitoring, domains, email/SMS gateways, maps APIs.</td><td>Месечен и годишен трошок. Се зголемува со национална употреба и медиумски интеграции.</td></tr>
-        <tr><td>Пилот и обука</td><td>Training, симулации, техничка поддршка, документација, feedback циклуси.</td><td>Критично за безбедно пуштање. Треба да има посебен буџет.</td></tr>
-        <tr><td>Медиуми и телеком интеграции</td><td>SMS/cell broadcast, ТВ/радио процедури, билборди, портали, официјални social templates.</td><td>Фаза 2. Буџетот зависи од партнерски договори и правна рамка.</td></tr>
-        <tr><td>Маркетинг и јавна едукација</td><td>Кампања за преземање апликација, објаснувачки видеа, училишта, општини, медиуми.</td><td>Потребно за adoption. Без јавна кампања, системот нема доволна маса на корисници.</td></tr>
-        <tr><td>Одржување</td><td>Support, bug fixes, monitoring, security updates, backups, reporting, нови функции.</td><td>Месечен retainer или годишен договор за поддршка.</td></tr>
+        <tr><td>Анализа и спецификација</td><td>Работилници, процеси, правна анализа, техничка архитектура, MVP опсег и проектен план.</td><td>Фиксна фаза пред развој. Препорачливо: 2–4 недели.</td></tr>
+        <tr><td>Развој на MVP</td><td>Мобилна апликација, јавен веб-портал, административен панел, backend, база, нотификации и основно известување.</td><td>Најголем дел од првата инвестиција. Зависи од бројот на функции и платформи.</td></tr>
+        <tr><td>Безбедност и усогласеност</td><td>MFA, RBAC, аудит логови, пенетрационо тестирање, проверка на приватност и план за одговор при инцидент.</td><td>Не треба да се третира како опционално, бидејќи системот обработува чувствителни податоци.</td></tr>
+        <tr><td>Инфраструктура</td><td>Хостинг, складирање, резервни копии, мониторинг, домени, email/SMS gateway сервиси и API-и за мапи.</td><td>Месечен и годишен трошок. Се зголемува со национална употреба и медиумски интеграции.</td></tr>
+        <tr><td>Пилот и обука</td><td>Обука, симулации, техничка поддршка, документација и циклуси за повратни информации.</td><td>Критично за безбедно пуштање. Треба да има посебен буџет.</td></tr>
+        <tr><td>Медиуми и телеком интеграции</td><td>SMS/Cell Broadcast, ТВ/радио процедури, билборди, портали и официјални шаблони за социјални канали.</td><td>Фаза 2. Буџетот зависи од партнерски договори и правна рамка.</td></tr>
+        <tr><td>Маркетинг и јавна едукација</td><td>Кампања за преземање апликација, објаснувачки видеа, училишта, општини, медиуми.</td><td>Потребно за прифаќање. Без јавна кампања, системот нема доволна маса на корисници.</td></tr>
+        <tr><td>Одржување</td><td>Поддршка, поправки на грешки, мониторинг, безбедносни ажурирања, резервни копии, извештаи и нови функции.</td><td>Месечен договор за поддршка или годишен договор за поддршка.</td></tr>
       </tbody>
     </table>
-    <p class="small-note" style="margin-top:18px">Напомена: Бројките треба да се дефинираат по discovery фазата. За владин документ е подобро прво да се одобри scope, па потоа да се достави финална финансиска понуда.</p>
+    <p class="small-note" style="margin-top:18px">Напомена: Бројките треба да се дефинираат по аналитичката фаза. За владин документ е подобро прво да се одобри опсег, па потоа да се достави финална финансиска понуда.</p>
   </div>
 </section>
 
-<!-- RISKS -->
+<!-- РИЗИЦИ -->
 <section id="risks" class="chapter white">
   <div class="wide">
-    <div class="chapter-label"><span class="num">17</span><span class="bar"></span> Risks & Challenges</div>
+    <div class="chapter-label"><span class="num">17</span><span class="bar"></span> Ризици и предизвици</div>
     <h2 class="reveal">Ризици и план за намалување.</h2>
     <p class="lead reveal d1">Кај систем за јавна безбедност, ризиците не смеат да се кријат. Треба да се прикажат отворено и да се предложи конкретна мерка за секој ризик.</p>
     <div class="risk-list">
-      <div class="risk-row reveal"><div class="risk-cell"><b>Лажни или злонамерни пријави</b><span>Корисници може да внесат лажна пријава или да злоупотребат туѓи фотографии.</span></div><div class="risk-cell"><span class="risk-level risk-high">Висок</span></div><div class="risk-cell"><b>Mitigation</b><span>Автоматски проверки, модерација, МВР верификација, блокирање профили, логови и правни последици за злоупотреба.</span></div></div>
-      <div class="risk-row reveal d1"><div class="risk-cell"><b>Преголем број тревоги</b><span>Ако тревогите се користат пречесто, јавноста може да стане десензитизирана.</span></div><div class="risk-cell"><span class="risk-level risk-medium">Среден</span></div><div class="risk-cell"><b>Mitigation</b><span>Јасни критериуми, регионално таргетирање, приоритети и ограничување само на најсериозни случаи.</span></div></div>
-      <div class="risk-row reveal d2"><div class="risk-cell"><b>Правни ограничувања за лични податоци</b><span>Се обработуваат чувствителни податоци и фотографии, особено за деца.</span></div><div class="risk-cell"><span class="risk-level risk-high">Висок</span></div><div class="risk-cell"><b>Mitigation</b><span>Privacy-by-design, минимални јавни податоци, retention policy, legal review и јасна согласност каде што е потребна.</span></div></div>
-      <div class="risk-row reveal d3"><div class="risk-cell"><b>Технички пад при активна тревога</b><span>Голем број корисници може да го отвори системот истовремено.</span></div><div class="risk-cell"><span class="risk-level risk-medium">Среден</span></div><div class="risk-cell"><b>Mitigation</b><span>Cloud scaling, CDN, monitoring, load testing, fallback страници и incident response процедура.</span></div></div>
-      <div class="risk-row reveal"><div class="risk-cell"><b>Недоволна јавна adoption стапка</b><span>Ако граѓаните не ја инсталираат апликацијата, reach е ограничен.</span></div><div class="risk-cell"><span class="risk-level risk-medium">Среден</span></div><div class="risk-cell"><b>Mitigation</b><span>Јавна кампања, партнерства со училишта/општини, QR кодови, медиумска поддршка и phase 2 broadcast канали.</span></div></div>
-      <div class="risk-row reveal d1"><div class="risk-cell"><b>Институционално доцнење</b><span>Одлуки, потписи, интеграции и stakeholder coordination може да го забават проектот.</span></div><div class="risk-cell"><span class="risk-level risk-medium">Среден</span></div><div class="risk-cell"><b>Mitigation</b><span>Steering committee, неделен status, decision log, јасни deadlines и едно лице за одобрување од секоја институција.</span></div></div>
+      <div class="risk-row reveal"><div class="risk-cell"><b>Лажни или злонамерни пријави</b><span>Корисници може да внесат лажна пријава или да злоупотребат туѓи фотографии.</span></div><div class="risk-cell"><span class="risk-level risk-high">Висок</span></div><div class="risk-cell"><b>Намалување на ризик</b><span>Автоматски проверки, модерација, МВР верификација, блокирање профили, логови и правни последици за злоупотреба.</span></div></div>
+      <div class="risk-row reveal d1"><div class="risk-cell"><b>Преголем број тревоги</b><span>Ако тревогите се користат пречесто, јавноста може да стане десензитизирана.</span></div><div class="risk-cell"><span class="risk-level risk-medium">Среден</span></div><div class="risk-cell"><b>Намалување на ризик</b><span>Јасни критериуми, регионално таргетирање, приоритети и ограничување само на најсериозни случаи.</span></div></div>
+      <div class="risk-row reveal d2"><div class="risk-cell"><b>Правни ограничувања за лични податоци</b><span>Се обработуваат чувствителни податоци и фотографии, особено за деца.</span></div><div class="risk-cell"><span class="risk-level risk-high">Висок</span></div><div class="risk-cell"><b>Намалување на ризик</b><span>Приватност по дизајн, минимални јавни податоци, политика за чување податоци, правна проверка и јасна согласност каде што е потребна.</span></div></div>
+      <div class="risk-row reveal d3"><div class="risk-cell"><b>Технички пад при активна тревога</b><span>Голем број корисници може да го отвори системот истовремено.</span></div><div class="risk-cell"><span class="risk-level risk-medium">Среден</span></div><div class="risk-cell"><b>Намалување на ризик</b><span>Скалирање во cloud, CDN, мониторинг, тестирање на оптоварување, резервни страници и процедура за одговор при инцидент.</span></div></div>
+      <div class="risk-row reveal"><div class="risk-cell"><b>Недоволна стапка на јавно прифаќање</b><span>Ако граѓаните не ја инсталираат апликацијата, досегот е ограничен.</span></div><div class="risk-cell"><span class="risk-level risk-medium">Среден</span></div><div class="risk-cell"><b>Намалување на ризик</b><span>Јавна кампања, партнерства со училишта/општини, QR кодови, медиумска поддршка и канали за масовно известување во фаза 2.</span></div></div>
+      <div class="risk-row reveal d1"><div class="risk-cell"><b>Институционално доцнење</b><span>Одлуки, потписи, интеграции и координација со засегнати страни може да го забават проектот.</span></div><div class="risk-cell"><span class="risk-level risk-medium">Среден</span></div><div class="risk-cell"><b>Намалување на ризик</b><span>Управувачки комитет, неделен статус, дневник на одлуки, јасни рокови и едно лице за одобрување од секоја институција.</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- EXPECTED RESULTS -->
+<!-- ОЧЕКУВАНИ РЕЗУЛТАТИ -->
 <section id="results" class="chapter dark">
   <div class="wide">
-    <div class="chapter-label"><span class="num">18</span><span class="bar"></span> Expected Results & KPIs</div>
+    <div class="chapter-label"><span class="num">18</span><span class="bar"></span> Очекувани резултати и KPI метрики</div>
     <h2 class="reveal">Очекувани резултати и KPI метрики.</h2>
     <p class="lead reveal d1">Успехот не треба да се мери само со број на преземања. Треба да се мери со брзина, доверба, покриеност, квалитет на сведоштва и оперативна ефикасност.</p>
     <div class="kpi-grid">
       <div class="kpi reveal"><div class="kpi-num">≤15m</div><h4>Време до прв преглед</h4><p>Колку брзо модератор или оператор ја прегледува новата пријава.</p></div>
       <div class="kpi reveal d1"><div class="kpi-num">≤30m</div><h4>Време до одлука</h4><p>Просечно време од комплетна пријава до МВР одлука за активирање или одбивање.</p></div>
-      <div class="kpi reveal d2"><div class="kpi-num">70%+</div><h4>Регионална покриеност</h4><p>Процент на целна популација во pilot регион што може да добие тревога преку апликација или партнерски канал.</p></div>
-      <div class="kpi reveal d3"><div class="kpi-num">99.5%</div><h4>Системска достапност</h4><p>Production uptime цел за основната платформа, со monitoring и брза интервенција.</p></div>
+      <div class="kpi reveal d2"><div class="kpi-num">70%+</div><h4>Регионална покриеност</h4><p>Процент на целна популација во пилот регион што може да добие тревога преку апликација или партнерски канал.</p></div>
+      <div class="kpi reveal d3"><div class="kpi-num">99.5%</div><h4>Системска достапност</h4><p>Цел за достапност на продукцискиот систем, со мониторинг и брза интервенција.</p></div>
     </div>
     <div class="grid three" style="margin-top:24px">
       <div class="card reveal"><div class="card-icon">📈</div><h4>Бизнис / јавна вредност</h4><p>Подобра државна услуга, модернизација на јавната безбедност и јасна комуникација со граѓаните.</p></div>
-      <div class="card reveal d1"><div class="card-icon">👥</div><h4>Кориснички impact</h4><p>Граѓаните добиваат конкретен начин да помогнат, без да шират непроверени информации.</p></div>
-      <div class="card reveal d2"><div class="card-icon">🏛️</div><h4>Институционален impact</h4><p>МВР добива централен систем за управување со јавни тревоги, извештаи и подобра координација.</p></div>
+      <div class="card reveal d1"><div class="card-icon">👥</div><h4>Корисничко влијание</h4><p>Граѓаните добиваат конкретен начин да помогнат, без да шират непроверени информации.</p></div>
+      <div class="card reveal d2"><div class="card-icon">🏛️</div><h4>Институционално влијание</h4><p>МВР добива централен систем за управување со јавни тревоги, извештаи и подобра координација.</p></div>
     </div>
   </div>
 </section>
 
-<!-- FUTURE VISION -->
+<!-- ИДНА ВИЗИЈА -->
 <section id="future" class="chapter blue-soft">
   <div class="wide">
-    <div class="chapter-label"><span class="num">19</span><span class="bar"></span> Scalability & Future Vision</div>
+    <div class="chapter-label"><span class="num">19</span><span class="bar"></span> Скалабилност и долгорочна визија</div>
     <h2 class="reveal">Скалабилност и долгорочна визија.</h2>
-    <p class="lead reveal d1">По успешен pilot и национално пуштање, Македонски Алерт може да стане основа за поширока јавна alert инфраструктура, со внимателно дефинирани категории и институционален надзор.</p>
+    <p class="lead reveal d1">По успешен пилот и национално пуштање, Македонски Алерт може да стане основа за поширока инфраструктура за јавни тревоги, со внимателно дефинирани категории и институционален надзор.</p>
     <div class="grid three" style="margin-top:42px">
-      <div class="card reveal"><div class="badge">Фаза 2</div><h4>Национална медиумска мрежа</h4><p>ТВ, радио, портали, дигитални билборди, официјални social канали и телеком известувања според договорени правила.</p></div>
+      <div class="card reveal"><div class="badge">Фаза 2</div><h4>Национална медиумска мрежа</h4><p>ТВ, радио, портали, дигитални билборди, официјални социјални канали и телеком известувања според договорени правила.</p></div>
       <div class="card reveal d1"><div class="badge">Фаза 3</div><h4>Регионална соработка</h4><p>Прекугранични случаи, соработка со соседни држави, размена на информации и преведени тревоги кога е потребно.</p></div>
       <div class="card reveal d2"><div class="badge">Фаза 4</div><h4>Други јавни тревоги</h4><p>Само ако се одобри правно: природни катастрофи, опасни ситуации, евакуации или други јавни безбедносни известувања.</p></div>
     </div>
@@ -1557,61 +1688,61 @@ input:focus,textarea:focus,select:focus{
   </div>
 </section>
 
-<!-- FAQ -->
+<!-- НАЈЧЕСТИ ПРАШАЊА -->
 <section id="faq" class="chapter compact white">
   <div class="wide">
-    <div class="chapter-label"><span class="num">20</span><span class="bar"></span> Frequently Asked Questions</div>
+    <div class="chapter-label"><span class="num">20</span><span class="bar"></span> Најчести прашања</div>
     <h2 class="reveal">Најчести прашања.</h2>
     <div class="faq-wrap reveal d1">
       <details open><summary>Дали ова го заменува МВР?</summary><p>Не. Системот е технолошка инфраструктура што ја забрзува комуникацијата. МВР останува официјален носител на одлука за јавна тревога.</p></details>
       <details><summary>Дали секое исчезнато лице ќе добие јавна тревога?</summary><p>Не мора. Потребни се јасни критериуми. Преголемо користење на тревоги може да ја намали реакцијата на јавноста.</p></details>
       <details><summary>Дали граѓаните можат да активираат тревога?</summary><p>Не. Граѓаните можат да пријават случај или сведоштво. Јавна тревога активира само овластено службено лице.</p></details>
       <details><summary>Како се спречуваат лажни пријави?</summary><p>Со автоматски проверки, модерација, верификација, логирање, блокирање профили и правна одговорност за злоупотреба.</p></details>
-      <details><summary>Дали системот ќе работи без SMS?</summary><p>Да. Првата фаза може да работи со мобилна апликација, веб и push нотификации. SMS/cell broadcast е идно проширување.</p></details>
+      <details><summary>Дали системот ќе работи без SMS?</summary><p>Да. Првата фаза може да работи со мобилна апликација, веб и push нотификации. SMS/Cell Broadcast е идно проширување.</p></details>
       <details><summary>Што ако нема доволно корисници во апликацијата?</summary><p>Затоа е потребна јавна кампања и фаза 2 со медиуми и телекоми. Апликацијата е почетна инфраструктура, не единствениот канал.</p></details>
       <details><summary>Како се штити приватноста?</summary><p>Јавно се прикажуваат само минимални информации потребни за помош. Чувствителни податоци се достапни само за овластени лица.</p></details>
-      <details><summary>Што е најважниот следен чекор?</summary><p>Формирање работна група и discovery фаза за процеси, правна рамка, МВР улоги, MVP scope и пилот регион.</p></details>
+      <details><summary>Што е најважниот следен чекор?</summary><p>Формирање работна група и аналитичка фаза за процеси, правна рамка, МВР улоги, MVP опсег и пилот регион.</p></details>
     </div>
   </div>
 </section>
 
-<!-- REFERENCES -->
+<!-- РЕФЕРЕНЦИ -->
 <section id="references" class="chapter dark compact">
   <div class="wide">
-    <div class="chapter-label"><span class="num">21</span><span class="bar"></span> International References</div>
+    <div class="chapter-label"><span class="num">21</span><span class="bar"></span> Меѓународни референци</div>
     <h2 class="reveal">Меѓународни референци за моделот.</h2>
-    <p class="lead reveal d1">Проектот е инспириран од докажани јавни alert системи. Овие извори не се директен македонски модел, но покажуваат како јавните тревоги се користат во други држави.</p>
+    <p class="lead reveal d1">Проектот е инспириран од докажани системи за јавни тревоги. Овие извори не се директен македонски модел, но покажуваат како јавните тревоги се користат во други држави.</p>
     <div class="ref-grid">
       <div class="ref-card reveal"><h4>U.S. AMBER Alert</h4><p>Официјален систем за мобилизирање на јавноста при сериозни случаи на исчезнати или киднапирани деца.</p><a href="https://amberalert.ojp.gov/" target="_blank" rel="noopener">amberalert.ojp.gov</a></div>
       <div class="ref-card reveal d1"><h4>NCMEC AMBER Alert</h4><p>Објаснува дека AMBER тревогите се за најсериозни случаи и се пренесуваат преку ТВ, радио, патни знаци, мобилни уреди и други канали.</p><a href="https://www.missingkids.org/gethelpnow/amber" target="_blank" rel="noopener">missingkids.org/gethelpnow/amber</a></div>
-      <div class="ref-card reveal d2"><h4>FCC WEA / EAS</h4><p>Wireless Emergency Alerts и Emergency Alert System покажуваат како јавните пораки можат да стигнат до мобилни уреди, телевизија и радио.</p><a href="https://www.fcc.gov/consumers/guides/wireless-emergency-alerts" target="_blank" rel="noopener">fcc.gov/wireless-emergency-alerts</a></div>
+      <div class="ref-card reveal d2"><h4>FCC WEA / EAS</h4><p>Системите Wireless Emergency Alerts и Emergency Alert System покажуваат како јавните пораки можат да стигнат до мобилни уреди, телевизија и радио.</p><a href="https://www.fcc.gov/consumers/guides/wireless-emergency-alerts" target="_blank" rel="noopener">fcc.gov/wireless-emergency-alerts</a></div>
     </div>
   </div>
 </section>
 
-<!-- CONCLUSION -->
+<!-- ЗАКЛУЧОК -->
 <section id="conclusion" class="chapter dark">
   <div class="wide">
-    <div class="chapter-label"><span class="num">22</span><span class="bar"></span> Conclusion & Next Steps</div>
+    <div class="chapter-label"><span class="num">22</span><span class="bar"></span> Заклучок и следни чекори</div>
     <h2 class="reveal">Македонски Алерт треба да се движи напред затоа што решава реален јавен проблем со конкретна, мерлива и фазна инфраструктура.</h2>
-    <p class="lead reveal d1">Проектот не бара сè да биде совршено од првиот ден. Бара правилен почеток: јасен протокол, институционално одобрување, безбеден MVP, контролиран pilot и постепено национално проширување.</p>
+    <p class="lead reveal d1">Проектот не бара сè да биде совршено од првиот ден. Бара правилен почеток: јасен протокол, институционално одобрување, безбеден MVP, контролиран пилот и постепено национално проширување.</p>
     <div class="grid three" style="margin-top:42px">
       <div class="card reveal"><div class="card-icon">1</div><h4>Формирање работна група</h4><p>МВР, релевантни институции, технички тим, правен советник и проектен координатор.</p></div>
-      <div class="card reveal d1"><div class="card-icon">2</div><h4>Discovery и спецификација</h4><p>Детален процес, scope, критериуми, кориснички улоги, интеграции, буџет и временска рамка.</p></div>
-      <div class="card reveal d2"><div class="card-icon">3</div><h4>MVP и pilot</h4><p>Изградба на првата верзија, тестирање со симулации и пуштање во избран регион пред национален rollout.</p></div>
+      <div class="card reveal d1"><div class="card-icon">2</div><h4>Анализа и спецификација</h4><p>Детален процес, опсег, критериуми, кориснички улоги, интеграции, буџет и временска рамка.</p></div>
+      <div class="card reveal d2"><div class="card-icon">3</div><h4>MVP и пилот</h4><p>Изградба на првата верзија, тестирање со симулации и пуштање во избран регион пред национално пуштање.</p></div>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
+<!-- КОНТАКТ -->
 <section id="contact" class="chapter compact dark">
   <div class="wide contact-layout">
     <div>
-      <div class="chapter-label"><span class="num">23</span><span class="bar"></span> Contact</div>
+      <div class="chapter-label"><span class="num">23</span><span class="bar"></span> Контакт</div>
       <h2 class="reveal">Контакт за следни чекори.</h2>
-      <p class="lead reveal d1">За презентација, состанок, дополнителна документација или техничка дискусија, користете ја формата. Податоците се запишуваат во контакт база и се испраќа email известување.</p>
+      <p class="lead reveal d1">За презентација, состанок, дополнителна документација или техничка дискусија, користете ја формата. Податоците се запишуваат во контакт база и се испраќа известување по е-пошта.</p>
       <div class="contact-card reveal d2" style="margin-top:34px">
-        <div class="contact-row"><div class="ci">✉</div><div><b>Email</b><a href="mailto:trajkovskibojan11@gmail.com">trajkovskibojan11@gmail.com</a></div></div>
+        <div class="contact-row"><div class="ci">✉</div><div><b>Е-пошта</b><a href="mailto:trajkovskibojan11@gmail.com">trajkovskibojan11@gmail.com</a></div></div>
         <div class="contact-row"><div class="ci">☎</div><div><b>WhatsApp</b><a href="https://wa.me/38976275375" target="_blank" rel="noopener">+389 76 275 375</a></div></div>
         <div class="contact-row"><div class="ci">in</div><div><b>LinkedIn</b><a href="https://www.linkedin.com/in/bojan-trajkovski-bab00b218/" target="_blank" rel="noopener">Bojan Trajkovski</a></div></div>
       </div>
@@ -1620,13 +1751,13 @@ input:focus,textarea:focus,select:focus{
       <div class="form-grid">
         <div class="field"><label for="name">Име и презиме</label><input id="name" name="name" placeholder="Вашето име" required></div>
         <div class="field"><label for="org">Институција / Организација</label><input id="org" name="org" placeholder="Пр. Влада, МВР, општина"></div>
-        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="name@example.com" required></div>
+        <div class="field"><label for="email">Е-пошта</label><input id="email" name="email" type="email" placeholder="name@example.com" required></div>
         <div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" placeholder="+389 ..."></div>
         <div class="field"><label for="topic">Тема</label><select id="topic" name="topic"><option>Барам состанок</option><option>Барам детална понуда</option><option>Барам техничка дискусија</option><option>Партнерство / Интеграција</option></select></div>
         <div class="field full"><label for="message">Порака</label><textarea id="message" name="message" placeholder="Напишете кратко што ви треба..."></textarea></div>
       </div>
       <button class="primary-btn" type="submit" style="width:100%;justify-content:center;margin-top:6px">Испрати контакт</button>
-      <p class="form-help">Со кликање, податоците ќе се запишат во Google Sheet контакт база и ќе се испрати email известување до trajkovskibojan11@gmail.com.</p>
+      <p class="form-help">Со кликање, податоците ќе се запишат во Google Sheet контакт база и ќе се испрати известување по е-пошта до trajkovskibojan11@gmail.com.</p>
       <div class="form-status" id="contactFormStatus" aria-live="polite"></div>
     </form>
   </div>
@@ -1634,11 +1765,11 @@ input:focus,textarea:focus,select:focus{
 
 <button class="primary-btn float-contact" onclick="openContact()">Контакт / Состанок</button>
 
-<!-- CONTACT MODAL -->
+<!-- КОНТАКТ ФОРМА -->
 <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
     <div class="modal-head">
-      <div><h3 id="modalTitle">Контактирај ме</h3><p class="small-note" style="margin-top:6px">Формата ги запишува податоците во контакт база и испраќа email известување.</p></div>
+      <div><h3 id="modalTitle">Контактирај ме</h3><p class="small-note" style="margin-top:6px">Формата ги запишува податоците во контакт база и испраќа известување по е-пошта.</p></div>
       <button class="close-modal" onclick="closeContact()" aria-label="Затвори">×</button>
     </div>
     <div class="modal-body">
@@ -1646,7 +1777,7 @@ input:focus,textarea:focus,select:focus{
         <div class="form-grid">
           <div class="field"><label for="mname">Име и презиме</label><input id="mname" placeholder="Вашето име" required></div>
           <div class="field"><label for="morg">Институција</label><input id="morg" placeholder="Институција / организација"></div>
-          <div class="field"><label for="memail">Email</label><input id="memail" type="email" placeholder="name@example.com" required></div>
+          <div class="field"><label for="memail">Е-пошта</label><input id="memail" type="email" placeholder="name@example.com" required></div>
           <div class="field"><label for="mphone">Телефон</label><input id="mphone" type="tel" placeholder="+389 ..."></div>
           <div class="field"><label for="mtopic">Тема</label><select id="mtopic"><option>Состанок за Македонски Алерт</option><option>Детална понуда</option><option>Техничка презентација</option><option>Институционална соработка</option></select></div>
           <div class="field full"><label for="mmessage">Порака</label><textarea id="mmessage" placeholder="Напишете кратка порака..."></textarea></div>
@@ -1654,7 +1785,9 @@ input:focus,textarea:focus,select:focus{
         <button class="primary-btn" type="submit" style="width:100%;justify-content:center">Испрати контакт</button>
         <div class="form-status" id="modalContactFormStatus" aria-live="polite"></div>
         <div class="grid three" style="margin-top:16px">
-
+          <a class="outline-btn" href="mailto:trajkovskibojan11@gmail.com" style="justify-content:center">Е-пошта</a>
+          <a class="outline-btn" href="https://wa.me/38976275375" target="_blank" rel="noopener" style="justify-content:center">WhatsApp</a>
+          <a class="outline-btn" href="https://www.linkedin.com/in/bojan-trajkovski-bab00b218/" target="_blank" rel="noopener" style="justify-content:center">LinkedIn</a>
         </div>
       </form>
     </div>
@@ -1731,7 +1864,7 @@ async function submitContact(data, form, statusEl){
     });
 
     form.reset();
-    setFormStatus(statusEl, 'Контактот е успешно испратен. Податоците се запишани во базата и испратено е email известување.', false);
+    setFormStatus(statusEl, 'Контактот е успешно испратен. Податоците се запишани во базата и испратено е известување по е-пошта.', false);
   } catch (error) {
     setFormStatus(statusEl, 'Настана проблем при испраќање. Обидете се повторно или контактирајте директно преку email.', true);
   } finally {
